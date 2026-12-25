@@ -1947,7 +1947,9 @@ ${kbContext}
           else if (wordRegex.test(hay)) score += 1;
         }
 
-        if (score >= 2) {
+        // Allow single-keyword queries (e.g., "Achievers", "fighters") to match content
+        const minScore = keywords.length === 1 ? 1 : 2;
+        if (score >= minScore) {
           scored.push({ entry, score });
         }
       }
