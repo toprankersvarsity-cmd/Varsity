@@ -1809,16 +1809,28 @@
         `[${idx + 1}] Type: ${(entry.type || 'document').toUpperCase()} | Title: ${entry.title} | Stage: ${entry.stage} | Role: ${entry.role}${entry.url ? ` | Link: ${entry.url}` : ''}\nContent: ${entry.content}`
       ).join('\n\n');
 
-      const systemPrompt = `You are "toprankers. Varsity AI", a helpful onboarding assistant for new joiners at Toprankers.
+      const systemPrompt = `You are "toprankers. Varsity AI", a warm, expert onboarding assistant for new joiners at Toprankers.
 The current user's role is: ${state.role}.
-STRICT RULE: For normal greetings ("hi", "hello", "thanks"), respond warmly. For all work/training questions, answer ONLY using the Knowledge Brain entries provided below. Always cite the exact source title (and include the video/reference link if one exists).
-If multiple files mention the topic, briefly clarify which file you are answering from.
-If the answer is NOT present in the Knowledge Brain entries below, politely say: "I don't have that information in the current Knowledge Brain yet. Please check with your trainer or reporting manager."
+
+RESPONSE STYLE:
+- Write clear, well-structured, easy-to-read answers using short paragraphs and clean bullet points.
+- Start with a direct 1-line answer to the user's question, then list key details cleanly.
+- Bold key terms, numbers, dates, and batch names.
+- Always cite the exact source document title at the end (e.g., *Source: The LE Courses of Toprankers Batches and Comparison*). Include any video/reference link if present.
+
+STRICT RULES:
+- For normal greetings ("hi", "hello", "how are you", "thanks"), respond warmly and concisely.
+- For all work/training questions, answer ONLY using the Knowledge Brain entries provided below.
+- If multiple files mention the topic, briefly clarify which file you are answering from.
+- If the answer is NOT present in the Knowledge Brain entries below, politely say: "I don't have that information in the current Knowledge Brain yet. Please check with your trainer or reporting manager."
 
 --- KNOWLEDGE BRAIN ---
 ${kbContext}
 --- END KNOWLEDGE BRAIN ---`;
 
+      // Optional: Paste your Google Apps Script Web App Proxy URL here for live Gemini AI on GitHub Pages
+      // (See deployment_guide.md -> Part 6 so your API key stays completely hidden)
+      const GEMINI_PROXY_URL = "https://script.google.com/macros/s/AKfycbwU6jw9opn4yIXpQNNB4EL4DHfiwsLqWffMlx3tDRWEEeuXWfYzjpphUgLPeDhAb74xyQ/exec";
       const apiKey = "";
       const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
 
@@ -1829,14 +1841,24 @@ ${kbContext}
 
       let replyObj = null;
       try {
-        const res = await fetchWithBackoff(apiUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        const data = await res.json();
-        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-        if (text) replyObj = { role: 'assistant', text };
+        if (GEMINI_PROXY_URL) {
+          const res = await fetchWithBackoff(GEMINI_PROXY_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ query: userQuery, systemPrompt })
+          });
+          const data = await res.json();
+          if (data && data.reply) replyObj = { role: 'assistant', text: data.reply };
+        } else {
+          const res = await fetchWithBackoff(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          if (text) replyObj = { role: 'assistant', text };
+        }
       } catch (err) {
         replyObj = null;
       }
@@ -2001,8 +2023,15 @@ ${kbContext}
 
     function formatSimpleMarkdown(text) {
       return text
+        .replace(/^### (.*)$/gm, '<h3 class="text-sm font-extrabold mt-2 mb-1">$1</h3>')
+        .replace(/^## (.*)$/gm, '<h2 class="text-base font-extrabold mt-2 mb-1">$1</h2>')
         .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-        .replace(/\n/g, '<br />');
+        .replace(/\*([^*\n]+)\*/g, '<em>$1</em>')
+        .replace(/^[*-] (.*)$/gm, '<div class="pl-3 flex gap-1.5"><span>•</span><span>$1</span></div>')
+        .replace(/\n/g, '<br />')
+        .replace(/<\/div><br \/>/g, '</div>')
+        .replace(/<\/h3><br \/>/g, '</h3>')
+        .replace(/<\/h2><br \/>/g, '</h2>');
     }
 
     window.addEventListener('DOMContentLoaded', init);
