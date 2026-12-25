@@ -1751,6 +1751,9 @@
       if (/^(hi|hello|hey|hii|hlo|namaste|good morning|good afternoon|good evening)\b/.test(q) && q.split(/\s+/).length <= 4) {
         return `Hi! Welcome to **toprankers. Varsity AI** 👋 I'm here to help you with your **${state.role}** onboarding. Ask me anything about your Day 1–7 training, courses, batches, LSQ hygiene, or SOPs!`;
       }
+      if (/^(how are you|how r u|how's it going|hows it going|whats up|what's up)\b/.test(q)) {
+        return `I'm doing great, thanks for asking! 😊 I'm ready to help you with your **${state.role}** onboarding. What would you like to know today?`;
+      }
       if (/^(who are you|what are you|what can you do)\b/.test(q)) {
         return `I am **toprankers. Varsity AI**, your onboarding assistant! I answer strictly from the **${state.knowledgeBase.length}** documents and SOPs uploaded by your trainer for your role (**${state.role}**).`;
       }
@@ -1872,19 +1875,22 @@ ${kbContext}
         'please', 'explain', 'where', 'when', 'why', 'which', 'your', 'our', 'will'
       ]);
       const keywords = query.toLowerCase().split(/\W+/).filter(w => w.length > 2 && !stopWords.has(w));
-      const rawText = String(entry.content || '').replace(/\s+/g, ' ').trim();
+      const rawText = String(entry.content || '')
+        .replace(/[^\x20-\x7E\u20B9\n]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
       const chunks = rawText
         .split(/(?<=[.?!])\s+|(?=\b\d+\.\d*\s+[A-Z])/)
         .map(s => s.trim())
-        .filter(s => s.length > 15);
+        .filter(s => s.length > 15 && s.length < 400);
 
-      if (rawText.length <= 350 || chunks.length <= 2) return rawText;
+      if (rawText.length <= 280) return rawText;
 
       const phrase = keywords.join(' ');
       const scoredChunks = chunks.map((chunk, idx) => {
         let cScore = 0;
         const cLow = chunk.toLowerCase();
-        if (phrase.length > 3 && cLow.includes(phrase)) cScore += 6;
+        if (keywords.length >= 2 && phrase.length > 3 && cLow.includes(phrase)) cScore += 8;
         for (const kw of keywords) {
           const wordRegex = new RegExp(`\\b${kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i');
           if (wordRegex.test(chunk)) cScore += 2;
@@ -1895,15 +1901,16 @@ ${kbContext}
       const matching = scoredChunks
         .filter(c => c.cScore > 0)
         .sort((a, b) => b.cScore - a.cScore)
-        .slice(0, 3)
+        .slice(0, 2)
         .sort((a, b) => a.idx - b.idx);
 
-      return matching.length > 0
+      const result = matching.length > 0
         ? matching.map(m => m.chunk).join(' ')
         : chunks.slice(0, 2).join(' ');
+      return result.length > 420 ? result.slice(0, 420).trim() + '...' : result;
     }
 
-    // Smarter keyword fallback with exact-phrase priority & multi-file clarification
+    // Smarter keyword fallback with exact-phrase priority & tighter multi-file clarification
     function localFallbackAnswer(query) {
       const stopWords = new Set([
         'what', 'who', 'are', 'you', 'the', 'and', 'for', 'how', 'can', 'does',
@@ -1930,17 +1937,17 @@ ${kbContext}
 
         // Strong boost if the exact multi-word phrase appears (e.g., "achievers batch")
         if (keywords.length >= 2 && exactPhrase.length > 3) {
-          if (titleLower.includes(exactPhrase)) score += 10;
-          else if (contentLower.includes(exactPhrase)) score += 6;
+          if (titleLower.includes(exactPhrase)) score += 12;
+          else if (contentLower.includes(exactPhrase)) score += 8;
         }
 
         for (const kw of keywords) {
           const wordRegex = new RegExp(`\\b${kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i');
-          if (wordRegex.test(titleLower)) score += 3;
+          if (wordRegex.test(titleLower)) score += 4;
           else if (wordRegex.test(hay)) score += 1;
         }
 
-        if (score >= 1) {
+        if (score >= 2) {
           scored.push({ entry, score });
         }
       }
@@ -1951,13 +1958,23 @@ ${kbContext}
 
       scored.sort((a, b) => b.score - a.score);
       const top = scored[0];
-      const closeMatches = scored.filter(s => s.score >= top.score - 2).slice(0, 4);
 
-      // If multiple files closely match, ask the user to clarify with clickable buttons
-      if (closeMatches.length > 1) {
+      // Deduplicate by title and only ask to clarify if there is a true tie among strong matches
+      const seenTitles = new Set();
+      const uniqueClose = [];
+      for (const s of scored) {
+        const tKey = s.entry.title.trim().toLowerCase();
+        if (seenTitles.has(tKey)) continue;
+        if (s.score === top.score && s.score >= 4) {
+          seenTitles.add(tKey);
+          uniqueClose.push(s);
+        }
+      }
+
+      if (uniqueClose.length > 1 && uniqueClose.length <= 3) {
         return {
-          text: `I found information about **"${escapeHtml(query)}"** in **${closeMatches.length}** different files. Which one would you like me to answer from?`,
-          options: closeMatches.map(m => ({
+          text: `I found strong matches for **"${escapeHtml(query)}"** in **${uniqueClose.length}** files. Which one would you like me to answer from?`,
+          options: uniqueClose.map(m => ({
             entryId: m.entry.id,
             label: m.entry.title,
             query
