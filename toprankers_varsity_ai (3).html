@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toprankers Varsity AI — Onboarding & Knowledge Brain</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: {
+              DEFAULT: '#FF5A3D',
+              hover: '#E0482D',
+              soft: '#FA6144',
+              light: '#FFF1EE',
+              dark: '#C93A21'
+            },
+            ink: '#000000'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, 0.45); border-radius: 999px; }
+    .fade-in { animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .typing-dot {
+      animation: typingBounce 1.2s infinite ease-in-out;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.15s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes typingBounce {
+      0%, 80%, 100% { transform: scale(0.7); opacity: 0.4; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body class="bg-[#FFFFFF] text-[#111111] dark:bg-[#0F0F11] dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Toast Notification Container (replaces alert/confirm) -->
+  <div id="toast-container" class="fixed bottom-20 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-[#0F0F11]/95 backdrop-blur border-b border-slate-200 dark:border-zinc-800 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Official Toprankers Logo Mark -->
+      <button onclick="navigate('dashboard')" class="flex items-center gap-2.5 text-left group shrink-0">
+        <!-- Coral Organic Pebble Icon with Two Stacked White Upward Chevrons -->
+        <svg class="w-10 h-10 shrink-0 group-hover:scale-105 transition-transform" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Toprankers Logo">
+          <path d="M29.6 7.8C36.4 6.5 45.2 13.8 50.8 23.8C56.4 33.8 58.9 44.5 53.6 51.2C48.3 57.9 35.1 58.8 24.4 55.6C13.7 52.4 5.6 45.2 7.3 36.4C9.0 27.6 22.8 9.1 29.6 7.8Z" fill="#FF5A3D"/>
+          <!-- Upper White Chevron -->
+          <path d="M22 31.5L32 22L42 31.5" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Lower White Chevron -->
+          <path d="M22 43L32 33.5L42 43" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="leading-none">
+          <div class="text-xl sm:text-2xl font-extrabold tracking-tight text-black dark:text-white">
+            toprankers<span class="text-brand">.</span>
+          </div>
+          <div class="text-[10px] font-semibold uppercase tracking-widest text-slate-500 dark:text-zinc-400 mt-0.5">Varsity AI</div>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation -->
+      <!-- Desktop Navigation (Strictly for New Joiners — No Trainer Admin tab) -->
+      <nav class="hidden lg:flex items-center gap-1" id="desktop-nav">
+        <button data-nav="dashboard" onclick="navigate('dashboard')" class="nav-btn px-3 py-2 rounded-xl text-sm font-medium transition-colors">Welcome</button>
+        <button data-nav="journey" onclick="navigate('journey')" class="nav-btn px-3 py-2 rounded-xl text-sm font-medium transition-colors">Training Journey</button>
+        <button data-nav="assignments" onclick="navigate('assignments')" class="nav-btn px-3 py-2 rounded-xl text-sm font-medium transition-colors">Side Dish</button>
+        <button data-nav="assessments" onclick="navigate('assessments')" class="nav-btn px-3 py-2 rounded-xl text-sm font-medium transition-colors">Desserts</button>
+        <button data-nav="ai" onclick="navigate('ai')" class="nav-btn px-3 py-2 rounded-xl text-sm font-medium transition-colors flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          AI Q&amp;A
+        </button>
+      </nav>
+
+      <!-- Right Controls: Role Switcher + Theme Toggle + Subtle Trainer Lock + Mobile Menu -->
+      <div class="flex items-center gap-2">
+        <div class="hidden sm:flex items-center gap-2 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700">
+          <span class="text-[11px] font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Role</span>
+          <select id="global-role-select" onchange="changeRole(this.value)" class="bg-transparent text-xs font-semibold text-slate-800 dark:text-slate-100 focus:outline-none cursor-pointer">
+            <option value="Academic Counselor">Academic Counselor</option>
+            <option value="Center Head">Center Head</option>
+            <option value="Team Leader">Team Leader</option>
+            <option value="Operations Manager">Operations Manager</option>
+          </select>
+        </div>
+
+        <button onclick="toggleTheme()" id="theme-toggle-btn" title="Toggle Light/Dark Mode" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+
+        <!-- Subtle Trainer Lock Button (Opens PIN Modal) -->
+        <button onclick="openTrainerModal()" id="trainer-lock-btn" title="Trainer Access (Modules Only)" class="px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-brand hover:border-brand/50 transition-colors flex items-center gap-1.5 text-xs font-semibold">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span class="hidden sm:inline">Trainer</span>
+        </button>
+
+        <!-- Active New Joiner Profile Chip -->
+        <button onclick="openUserModal()" id="user-profile-chip" title="Switch New Joiner Profile" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-brand-light dark:bg-[#FF5A3D]/20 text-brand dark:text-[#FF7D66] text-xs font-bold hover:opacity-90 transition-opacity">
+          <span id="user-chip-name">Sign In</span>
+        </button>
+
+        <button onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 space-y-2">
+      <div class="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800 sm:hidden">
+        <span class="text-xs font-semibold text-slate-500">Current Role:</span>
+        <select onchange="changeRole(this.value)" id="mobile-role-select" class="bg-slate-100 dark:bg-slate-800 text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700">
+          <option value="Academic Counselor">Academic Counselor</option>
+          <option value="Center Head">Center Head</option>
+          <option value="Team Leader">Team Leader</option>
+          <option value="Operations Manager">Operations Manager</option>
+        </select>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button data-nav="dashboard" onclick="navigate('dashboard'); toggleMobileMenu()" class="nav-btn px-3 py-2.5 rounded-xl text-sm font-medium text-left">Welcome Dashboard</button>
+        <button data-nav="journey" onclick="navigate('journey'); toggleMobileMenu()" class="nav-btn px-3 py-2.5 rounded-xl text-sm font-medium text-left">Training Journey</button>
+        <button data-nav="assignments" onclick="navigate('assignments'); toggleMobileMenu()" class="nav-btn px-3 py-2.5 rounded-xl text-sm font-medium text-left">Side Dish (Tips)</button>
+        <button data-nav="assessments" onclick="navigate('assessments'); toggleMobileMenu()" class="nav-btn px-3 py-2.5 rounded-xl text-sm font-medium text-left">Desserts (Quiz)</button>
+        <button data-nav="ai" onclick="navigate('ai'); toggleMobileMenu()" class="nav-btn px-3 py-2.5 rounded-xl text-sm font-medium text-left col-span-2">AI Q&amp;A Assistant</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Trainer PIN Login Modal -->
+  <div id="trainer-pin-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl w-full max-w-sm p-6 space-y-4 fade-in">
+      <div class="flex items-start justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-brand">Restricted Access</span>
+          <h3 class="text-lg font-extrabold text-ink dark:text-white mt-0.5">Trainer Login</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Enter your Trainer PIN to publish or manage learning modules only.</p>
+        </div>
+        <button onclick="closeTrainerModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form onsubmit="verifyTrainerPin(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Trainer PIN</label>
+          <input id="trainer-pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="Enter 4-digit PIN (Demo: 2026)" required class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center text-lg font-bold tracking-widest focus:outline-none focus:ring-2 focus:ring-brand" />
+          <p id="trainer-pin-error" class="hidden text-xs text-red-500 font-medium mt-1.5 text-center">Invalid PIN. Please try again.</p>
+        </div>
+        <div class="flex items-center gap-2 pt-1">
+          <button type="button" onclick="closeTrainerModal()" class="flex-1 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">Cancel</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-brand hover:bg-brand-hover text-white text-xs font-bold shadow-sm transition-colors">Unlock Panel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- New Joiner Identity Modal (Name + Email for Google Sheets Tracking) -->
+  <div id="user-login-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="bg-white dark:bg-zinc-900 rounded-3xl border border-slate-200 dark:border-zinc-800 shadow-2xl w-full max-w-md p-6 space-y-4 fade-in">
+      <div>
+        <span class="text-[10px] font-bold uppercase tracking-widest text-brand">Welcome to Toprankers Varsity</span>
+        <h3 class="text-xl font-extrabold text-ink dark:text-white mt-0.5">Quick Day 1 Check-In</h3>
+        <p class="text-xs text-slate-500 dark:text-zinc-400 mt-1">Enter your details so your trainer can track your onboarding progress automatically.</p>
+      </div>
+      <form onsubmit="saveUserProfile(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 dark:text-zinc-300 mb-1">Full Name</label>
+          <input id="user-name-input" type="text" required placeholder="e.g., Priya Sharma" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 dark:text-zinc-300 mb-1">Official Email</label>
+          <input id="user-email-input" type="email" required placeholder="e.g., priya@toprankers.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 dark:text-zinc-300 mb-1">Your Role</label>
+          <select id="user-role-input" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand">
+            <option value="Academic Counselor">Academic Counselor</option>
+            <option value="Center Head">Center Head</option>
+            <option value="Team Leader">Team Leader</option>
+            <option value="Operations Manager">Operations Manager</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-brand hover:bg-brand-hover text-white text-sm font-bold shadow-sm transition-colors">
+          Start My Onboarding →
+        </button>
+      </form>
+    </div>
+  </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== VIEW 1: WELCOME DASHBOARD ==================== -->
+    <section id="view-dashboard" class="space-y-6 fade-in">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#FF5A3D] via-[#FA6144] to-[#C93A21] text-white p-6 sm:p-10 shadow-xl">
+        <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-white/15 blur-2xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-16 w-64 h-64 rounded-full bg-orange-200/15 blur-2xl pointer-events-none"></div>
+
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div class="max-w-2xl space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/20 backdrop-blur text-xs font-semibold tracking-wide">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              toprankers. Varsity AI • Onboarding Hub
+            </div>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+              Welcome Aboard, Day 1!
+            </h1>
+            <p class="text-orange-50 text-sm sm:text-base leading-relaxed">
+              Your structured 7-day learning journey as a <strong id="hero-role-label" class="text-white underline decoration-white/60 underline-offset-4">Academic Counselor</strong> at Toprankers. Master our culture, tools, SOPs, and role expectations—with an AI assistant grounded in our live Knowledge Brain.
+            </p>
+
+            <!-- Primary Action Buttons -->
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button onclick="startTodaysLearning()" class="px-6 py-3.5 rounded-2xl bg-black hover:bg-zinc-900 text-white font-bold text-sm shadow-lg active:scale-[0.98] transition-all flex items-center gap-2">
+                <span>Start Today's Learning</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+              <button onclick="navigate('ai')" class="px-6 py-3.5 rounded-2xl bg-white text-brand hover:bg-orange-50 font-bold text-sm shadow-md active:scale-[0.98] transition-all flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <span>Ask a Question</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Overall Progress Card -->
+          <div class="w-full lg:w-80 bg-black/20 backdrop-blur-md border border-white/20 rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-orange-100">Your Learning Progress</span>
+              <span id="dash-progress-pct" class="text-2xl font-extrabold">0%</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-white/25 overflow-hidden">
+              <div id="dash-progress-bar" class="h-full bg-white rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center pt-1">
+              <div class="bg-white/15 rounded-xl p-2">
+                <div id="dash-modules-done" class="text-base font-bold">0/8</div>
+                <div class="text-[10px] text-orange-100">Modules</div>
+              </div>
+              <div class="bg-white/15 rounded-xl p-2">
+                <div id="dash-assign-done" class="text-base font-bold">0/3</div>
+                <div class="text-[10px] text-orange-100">Tasks</div>
+              </div>
+              <div class="bg-white/15 rounded-xl p-2">
+                <div id="dash-quiz-score" class="text-base font-bold">--</div>
+                <div class="text-[10px] text-orange-100">Best Quiz</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Learning Progress Timeline (4 Stages) -->
+      <div class="bg-white dark:bg-zinc-900 rounded-3xl border border-slate-200 dark:border-zinc-800 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+          <div>
+            <h2 class="text-xl font-bold text-ink dark:text-white">Your 7-Day Onboarding Timeline</h2>
+            <p class="text-sm text-slate-500 dark:text-zinc-400">Follow the four-course Toprankers Varsity learning path.</p>
+          </div>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-brand-light dark:bg-[#FF5A3D]/20 text-brand dark:text-[#FF7D66] w-fit">
+            Starters → Main Course → Side Dish → Desserts
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" id="timeline-cards">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Quick Highlights Row -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex items-start gap-4">
+          <div class="w-11 h-11 rounded-2xl bg-brand-light dark:bg-orange-950/40 text-brand flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm text-ink dark:text-white">Curated Learning Modules</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+              Access <strong id="dash-kb-count" class="text-ink dark:text-slate-200">0</strong> trainer-published SOPs, videos, and guides tailored to your role.
+            </p>
+            <button onclick="navigate('ai')" class="text-xs font-semibold text-brand hover:underline mt-2 inline-block">Ask Varsity AI →</button>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex items-start gap-4">
+          <div class="w-11 h-11 rounded-2xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2m-6 9 2 2 4-4"/></svg>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm text-ink dark:text-white">Side Dish Practice</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+              Apply your learnings with LSQ hygiene checklists, call scripts, and hands-on daily assignments.
+            </p>
+            <button onclick="navigate('assignments')" class="text-xs font-semibold text-brand dark:text-blue-400 hover:underline mt-2 inline-block">Go to Side Dish →</button>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex items-start gap-4">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm text-ink dark:text-white">Desserts Assessment</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+              Validate your Day 1–7 readiness with interactive quizzes and tracked attempt history.
+            </p>
+            <button onclick="navigate('assessments')" class="text-xs font-semibold text-brand dark:text-blue-400 hover:underline mt-2 inline-block">Take Quiz →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: FOUR-STAGE TRAINING JOURNEY ==================== -->
+    <section id="view-journey" class="hidden space-y-6 fade-in">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand">Structured Onboarding</span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-ink dark:text-white mt-1">Four-Stage Training Journey</h1>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Select a stage below to view your Day 1–7 modules and mark them complete.</p>
+        </div>
+      </div>
+
+      <!-- Stage Stepper -->
+      <div id="stage-stepper" class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Stage Purpose Banner -->
+      <div id="stage-purpose-banner" class="bg-brand-light/70 dark:bg-slate-900 border border-brand/20 dark:border-slate-800 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Modules Grid -->
+      <div id="modules-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: SIDE DISH (BEST PRACTICES & ASSIGNMENTS) ==================== -->
+    <section id="view-assignments" class="hidden space-y-6 fade-in">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Stage 3 • Side Dish</span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-ink dark:text-white mt-1">Best Practices &amp; Hands-On Assignments</h1>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Review practical tips, checklists, and submit your daily exercises for trainer sign-off.</p>
+      </div>
+
+      <div id="best-practices-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="space-y-4">
+        <h2 class="text-lg font-bold text-ink dark:text-white">Practical Exercises</h2>
+        <div id="assignments-list" class="space-y-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: DESSERTS (LEARNING ASSESSMENTS) ==================== -->
+    <section id="view-assessments" class="hidden space-y-6 fade-in">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Stage 4 • Desserts</span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-ink dark:text-white mt-1">Learning Assessments &amp; Readiness Quiz</h1>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Complete the quiz to validate your onboarding fundamentals (recommended passing score: 80%).</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div id="quiz-container" class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+          <!-- Populated by JS -->
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm h-fit space-y-4">
+          <h2 class="text-lg font-bold text-ink dark:text-white">Attempt History</h2>
+          <div id="quiz-history-list" class="space-y-2.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: LIMITED TRAINER ACCESS (PROVIDE MODULES ONLY) ==================== -->
+    <section id="view-admin" class="hidden space-y-6 fade-in">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand">Limited Trainer Access</span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-ink dark:text-white mt-1">Provide Learning Modules</h1>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Upload documents, video links, or reference SOPs. Every module immediately syncs with the New Joiner Journey and AI Q&amp;A Assistant.</p>
+        </div>
+        <button onclick="lockAndExitTrainer()" class="px-4 py-2.5 rounded-xl bg-ink dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white text-xs font-bold flex items-center gap-2 w-fit transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Lock &amp; Exit Trainer View
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Publish Learning Module Form (Supports Documents/File Upload, Video Links, Reference Links) -->
+        <div class="bg-white dark:bg-zinc-900 rounded-3xl border border-slate-200 dark:border-zinc-800 p-6 shadow-sm h-fit">
+          <h2 class="text-lg font-bold text-ink dark:text-white mb-4">Add Source to AI Brain</h2>
+          <form id="kb-form" onsubmit="addKnowledgeEntry(event)" class="space-y-4">
+            <!-- Source Type Selector -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-zinc-300 mb-1.5">Source Type</label>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" onclick="setSourceType('document')" data-stype="document" class="stype-btn px-2 py-2 rounded-xl border text-xs font-bold transition-all bg-brand text-white border-brand">Document</button>
+                <button type="button" onclick="setSourceType('video')" data-stype="video" class="stype-btn px-2 py-2 rounded-xl border text-xs font-bold transition-all bg-slate-50 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 border-slate-200 dark:border-zinc-700">Video Link</button>
+                <button type="button" onclick="setSourceType('link')" data-stype="link" class="stype-btn px-2 py-2 rounded-xl border text-xs font-bold transition-all bg-slate-50 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 border-slate-200 dark:border-zinc-700">Ref Link</button>
+              </div>
+              <input type="hidden" id="kb-type" value="document" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 dark:text-zinc-300 mb-1">Title / Topic</label>
+              <input id="kb-title" type="text" required placeholder="e.g., LSQ Lead Hygiene Walkthrough" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand" />
+            </div>
+
+            <!-- URL Input (shown for Video Link / Ref Link) -->
+            <div id="kb-url-group" class="hidden">
+              <label id="kb-url-label" class="block text-xs font-semibold text-slate-700 dark:text-zinc-300 mb-1">Video URL (YouTube, Loom, Drive, SharePoint)</label>
+              <input id="kb-url" type="url" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand" />
+            </div>
+
+            <!-- File Upload Input (shown for Document) -->
+            <div id="kb-file-group">
+              <label class="block text-xs font-semibold text-slate-700 dark:text-zinc-300 mb-1">Drag &amp; Drop or Choose File (.pdf, .txt, .md, .csv)</label>
+              <label for="kb-file" id="kb-dropzone" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleFileDrop(event)" class="flex flex-col items-center justify-center w-full p-4 border-2 border-dashed border-slate-300 dark:border-zinc-700 rounded-2xl bg-slate-50 dark:bg-zinc-800/50 hover:border-brand hover:bg-brand-light/40 dark:hover:bg-[#FF5A3D]/10 cursor-pointer transition-all text-center">
+                <svg class="w-6 h-6 text-brand mb-1.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <span class="text-xs font-semibold text-slate-700 dark:text-zinc-200">Click to upload or drag PDF / TXT here</span>
+                <span class="text-[10px] text-slate-400 mt-0.5">Extracts clean text from PDFs &amp; auto-fills Title</span>
+                <input id="kb-file" type="file" accept=".pdf,.txt,.md,.csv" onchange="handleKnowledgeFileUpload(event)" class="hidden" />
+              </label>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 dark:text-zinc-300 mb-1">Stage</label>
+                <select id="kb-stage" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand">
+                  <option value="Starters">Starters</option>
+                  <option value="Main Course">Main Course</option>
+                  <option value="Side Dish">Side Dish</option>
+                  <option value="Desserts">Desserts</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 dark:text-zinc-300 mb-1">Target Role</label>
+                <select id="kb-role" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand">
+                  <option value="All Roles">All Roles</option>
+                  <option value="Academic Counselor">Academic Counselor</option>
+                  <option value="Center Head">Center Head</option>
+                  <option value="Team Leader">Team Leader</option>
+                  <option value="Operations Manager">Operations Manager</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label id="kb-content-label" class="block text-xs font-semibold text-slate-700 dark:text-zinc-300 mb-1">SOP Content / Summary Notes</label>
+              <textarea id="kb-content" rows="4" required placeholder="Paste SOP text, video summary, or key transcript points so the AI can answer accurately..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand"></textarea>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-brand hover:bg-brand-hover text-white font-bold text-sm shadow-sm transition-colors">
+              Save &amp; Train AI Assistant
+            </button>
+          </form>
+
+          <!-- Live Google Sheets Progress Tracking Config -->
+          <div class="mt-6 pt-5 border-t border-slate-200 dark:border-zinc-800 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-ink dark:text-white">Google Sheets Tracking</h3>
+              <span id="sheet-status-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-zinc-700 text-slate-600 dark:text-zinc-300">Not Connected</span>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-zinc-400">Paste your Google Apps Script Web App URL to auto-log every new joiner's modules, assignments, and quiz scores.</p>
+            <input id="sheet-url-input" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 text-xs focus:outline-none focus:ring-2 focus:ring-brand" />
+            <button type="button" onclick="saveSheetUrl()" class="w-full py-2 rounded-xl bg-black dark:bg-white text-white dark:text-black text-xs font-bold hover:opacity-90 transition-opacity">
+              Save Tracking URL
+            </button>
+          </div>
+        </div>
+
+        <!-- Existing Knowledge Entries -->
+        <div class="lg:col-span-2 bg-white dark:bg-zinc-900 rounded-3xl border border-slate-200 dark:border-zinc-800 p-6 shadow-sm flex flex-col">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <h2 class="text-lg font-bold text-ink dark:text-white">Active Knowledge Sources (<span id="kb-filtered-count">0</span>)</h2>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="exportKnowledgeForGithub()" title="Copy all data to paste into index.html for GitHub Pages" class="px-3 py-1.5 rounded-xl bg-black dark:bg-white text-white dark:text-black text-xs font-bold hover:opacity-90 transition-opacity flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copy for GitHub
+              </button>
+              <button type="button" onclick="downloadKnowledgeJson()" title="Download backup JSON" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs font-semibold hover:border-brand transition-colors">
+                Export JSON
+              </button>
+              <label class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-800 text-xs font-semibold hover:border-brand transition-colors cursor-pointer">
+                Import JSON
+                <input type="file" accept=".json" onchange="importKnowledgeJson(event)" class="hidden" />
+              </label>
+              <select id="kb-filter-stage" onchange="renderKnowledgeBase()" class="px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 text-xs font-medium">
+                <option value="ALL">All Stages</option>
+                <option value="Starters">Starters</option>
+                <option value="Main Course">Main Course</option>
+                <option value="Side Dish">Side Dish</option>
+                <option value="Desserts">Desserts</option>
+              </select>
+              <select id="kb-filter-role" onchange="renderKnowledgeBase()" class="px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 text-xs font-medium">
+                <option value="ALL">All Roles</option>
+                <option value="All Roles">General (All Roles)</option>
+                <option value="Academic Counselor">Academic Counselor</option>
+                <option value="Center Head">Center Head</option>
+                <option value="Team Leader">Team Leader</option>
+                <option value="Operations Manager">Operations Manager</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="kb-list" class="space-y-3 custom-scroll max-h-[580px] overflow-y-auto pr-1">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 6: AI Q&A ASSISTANT ==================== -->
+    <section id="view-ai" class="hidden fade-in">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col h-[calc(100vh-140px)] min-h-[520px] max-h-[760px]">
+        <!-- Chat Header -->
+        <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50/70 dark:bg-slate-800/40">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-brand flex items-center justify-center text-white shadow-sm">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 1 4 4v2h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-2v2l-4-2H8a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2h2V6a4 4 0 0 1 4-4z"/></svg>
+            </div>
+            <div>
+              <h2 class="text-sm sm:text-base font-bold text-ink dark:text-white flex items-center gap-2">
+                Varsity AI Onboarding Assistant
+                <span class="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">Live Grounded</span>
+              </h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">
+                Answering strictly from <span id="ai-kb-count" class="font-semibold">0</span> Knowledge Brain entries for <span class="role-inline font-semibold">Academic Counselor</span>
+              </p>
+            </div>
+          </div>
+          <button onclick="clearChat()" class="text-xs font-semibold text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 px-3 py-1.5 rounded-lg hover:bg-slate-200/60 dark:hover:bg-slate-700/60 transition-colors">
+            Clear Chat
+          </button>
+        </div>
+
+        <!-- Quick Prompts -->
+        <div class="px-5 py-2.5 border-b border-slate-100 dark:border-slate-800 flex items-center gap-2 overflow-x-auto custom-scroll">
+          <span class="text-[11px] font-semibold text-slate-400 shrink-0">Try asking:</span>
+          <button onclick="sendQuickPrompt('What do I learn on Day 1–2?')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-brand-light dark:bg-blue-900/40 text-brand dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/60 transition-colors">What do I learn on Day 1–2?</button>
+          <button onclick="sendQuickPrompt('What is DILO/WILO/MILO?')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-brand-light dark:bg-blue-900/40 text-brand dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/60 transition-colors">What is DILO/WILO/MILO?</button>
+          <button onclick="sendQuickPrompt('How do I maintain LSQ hygiene?')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-brand-light dark:bg-blue-900/40 text-brand dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/60 transition-colors">How do I maintain LSQ hygiene?</button>
+          <button onclick="sendQuickPrompt('What happens in the Desserts stage?')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-brand-light dark:bg-blue-900/40 text-brand dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/60 transition-colors">What happens in the Desserts stage?</button>
+        </div>
+
+        <!-- Chat Messages -->
+        <div id="chat-messages" class="flex-1 overflow-y-auto p-5 space-y-4 custom-scroll bg-[#F8FAFC] dark:bg-slate-950/60">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Chat Input -->
+        <form onsubmit="handleChatSubmit(event)" class="p-4 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center gap-2">
+          <input id="chat-input" type="text" placeholder="Ask about your role, LSQ, Slash, Day 1–7 schedule, or SOPs..." class="flex-1 px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand" />
+          <button id="chat-send-btn" type="submit" class="px-5 py-3 rounded-2xl bg-brand hover:bg-brand-hover text-white font-bold text-sm shadow-sm transition-all flex items-center gap-2 disabled:opacity-60">
+            <span class="hidden sm:inline">Send</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          </button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating AI Button (visible on non-AI pages) -->
+  <button id="fab-ai" onclick="navigate('ai')" title="Ask Varsity AI" class="fixed bottom-5 right-5 z-30 px-4 py-3 rounded-full bg-brand hover:bg-brand-hover text-white shadow-xl flex items-center gap-2 font-semibold text-sm transition-transform hover:scale-105 active:scale-95">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span class="hidden sm:inline">Ask AI</span>
+  </button>
+
+  <script>
+    // =========================================================================
+    // DATA & STATE MANAGEMENT
+    // =========================================================================
+    const STAGES = [
+      {
+        id: 'Starters',
+        label: 'Starters',
+        days: 'Day 1–2',
+        color: 'blue',
+        purpose: 'Build strong foundations: Toprankers culture, mission, email & core tool setup (Outlook, LSQ, Slash), and your role clarity.'
+      },
+      {
+        id: 'Main Course',
+        label: 'Main Course',
+        days: 'Day 3–5',
+        color: 'indigo',
+        purpose: 'Deep dive into core execution: LeadSquared (LSQ) workflows, Slash calling etiquette, DILO/WILO/MILO frameworks, and fee/autodebit hygiene.'
+      },
+      {
+        id: 'Side Dish',
+        label: 'Side Dish',
+        days: 'Day 5–6',
+        color: 'amber',
+        purpose: 'Sharpen practical skills with call scripts, LSQ checklists, tips, tricks, and hands-on assignments reviewed by your trainer.'
+      },
+      {
+        id: 'Desserts',
+        label: 'Desserts',
+        days: 'Day 6–7',
+        color: 'emerald',
+        purpose: 'Validate readiness through structured assessments, score tracking, and sign-off before transitioning to live floor execution.'
+      }
+    ];
+
+    const DEFAULT_MODULES = [
+      {
+        id: 'm1', stage: 'Starters', day: 'Day 1', duration: '45 min',
+        title: 'Welcome, Culture & Mission at Toprankers',
+        role: 'All Roles',
+        summary: 'Understand Toprankers’ EdTech ecosystem (Supergrads, LegalEdge, Judiciary Gold, etc.), student-first mindset, and how your role contributes to outcomes.',
+        points: ['Toprankers vision & core verticals', 'Who to coordinate with (Trainer, TL, CH, Ops)', 'Communication etiquette & attendance policy']
+      },
+      {
+        id: 'm2', stage: 'Starters', day: 'Day 1–2', duration: '60 min',
+        title: 'Outlook, Teams & Core Tools Setup',
+        role: 'All Roles',
+        summary: 'Configure official email signatures, calendar blocks for NHT sessions, and verify access to LeadSquared (LSQ) and Slash calling dialer.',
+        points: ['Outlook setup & daily mail check cadence', 'Accepting NHT calendar invites', 'Logging into LSQ & Slash safely']
+      },
+      {
+        id: 'm3', stage: 'Main Course', day: 'Day 3', duration: '90 min',
+        title: 'LeadSquared (LSQ) Basics & Lead Hygiene',
+        role: 'All Roles',
+        summary: 'Learn lead lifecycle stages, mandatory disposition notes, follow-up task scheduling, and keeping zero overdue leads.',
+        points: ['Updating lead stages accurately after every call', 'Setting exact date/time follow-up reminders', 'Avoiding duplicate leads & missing notes']
+      },
+      {
+        id: 'm4', stage: 'Main Course', day: 'Day 4', duration: '75 min',
+        title: 'Slash Calling & First-Call Flow',
+        role: 'Academic Counselor',
+        summary: 'Master inbound/outbound dialing on Slash, structured rapport building, need discovery, and clear next-step commitments.',
+        points: ['Greeting & identifying the student’s exam goal', 'Handling common parent/student objections', 'Wrapping up with a scheduled demo or callback']
+      },
+      {
+        id: 'm5', stage: 'Main Course', day: 'Day 4–5', duration: '60 min',
+        title: 'DILO / WILO / MILO Role Frameworks',
+        role: 'All Roles',
+        summary: 'Daily, Weekly, and Monthly rhythms (Day in Life Of, Week in Life Of, Month in Life Of) aligned to Academic Counselors, Team Leaders, Center Heads, and Ops.',
+        points: ['DILO: Morning huddles, calling blocks, EOD reporting', 'WILO: Pipeline audits, conversion reviews, coaching', 'MILO: Target closure, fee hygiene, retention reviews']
+      },
+      {
+        id: 'm6', stage: 'Main Course', day: 'Day 5', duration: '60 min',
+        title: 'Center Operations, Autodebit & Fee Hygiene',
+        role: 'Operations Manager',
+        summary: 'Ensure smooth admission-to-enrollment handovers, accurate fee receipt verification, and timely autodebit tracking.',
+        points: ['Verifying payment proofs before batch allocation', 'Tracking pending autodebit mandates', 'Escalating discrepancies within 24 hours']
+      },
+      {
+        id: 'm7', stage: 'Side Dish', day: 'Day 5–6', duration: '45 min',
+        title: 'Call Scripts & Practical Tips Lab',
+        role: 'All Roles',
+        summary: 'Review proven scripts, objection-handling cheat sheets, and complete hands-on assignments in the Side Dish tab.',
+        points: ['Open the Side Dish tab to review checklists', 'Submit all 3 practical exercises', 'Self-review before trainer sign-off']
+      },
+      {
+        id: 'm8', stage: 'Desserts', day: 'Day 6–7', duration: '30 min',
+        title: 'Final Onboarding Readiness Assessment',
+        role: 'All Roles',
+        summary: 'Take the interactive quiz in the Desserts tab to confirm mastery of Day 1–7 Toprankers onboarding fundamentals.',
+        points: ['Minimum recommended score: 80%', 'Review detailed feedback for every answer', 'Discuss results with your trainer']
+      }
+    ];
+
+    const BEST_PRACTICES = [
+      {
+        title: 'LSQ Hygiene Checklist',
+        tag: 'Daily Habit',
+        tips: [
+          'Log disposition & concise note within 2 minutes of ending a call.',
+          'Never leave a hot/warm lead without a scheduled future task.',
+          'Clear overdue follow-ups before 11:00 AM every morning.'
+        ]
+      },
+      {
+        title: 'First-Call Script Tips',
+        tag: 'Calling',
+        tips: [
+          'Open warmly: greet by name, introduce Toprankers Varsity/vertical.',
+          'Ask 2 discovery questions before pitching any course or batch.',
+          'Always end with a specific next step (date, time, WhatsApp note).'
+        ]
+      },
+      {
+        title: 'Follow-Up Cadence',
+        tag: 'Conversion',
+        tips: [
+          'Day 0: Attempt 2 calls + WhatsApp summary within 15 minutes.',
+          'Day 1–3: Vary call times (morning vs. evening) for unanswered leads.',
+          'Tag clearly as DND/Not Interested only after valid confirmation.'
+        ]
+      }
+    ];
+
+    const DEFAULT_ASSIGNMENTS = [
+      {
+        id: 'a1',
+        title: 'Write a 3-Line First Call Opening',
+        prompt: 'Draft how you would greet a new student inquiring about a Toprankers course, introduce yourself, and ask your first discovery question.'
+      },
+      {
+        id: 'a2',
+        title: 'LSQ Follow-Up Note Practice',
+        prompt: 'A student says: "I am interested, please call me Saturday after 4 PM after I discuss with my parents." Write the exact LSQ note & task you would create.'
+      },
+      {
+        id: 'a3',
+        title: 'Your Day 1 DILO Snapshot',
+        prompt: 'List 3 key activities you will complete during your morning, afternoon, and EOD blocks based on your current role.'
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: 'Which stage of the Toprankers onboarding journey covers Day 1–2 foundations and tool setup?',
+        options: ['Main Course', 'Starters', 'Desserts', 'Side Dish'],
+        answer: 1,
+        explanation: 'Starters (Day 1–2) covers welcome, culture, Outlook/tool setup, and initial role clarity.'
+      },
+      {
+        q: 'What does DILO / WILO / MILO stand for in Toprankers onboarding?',
+        options: [
+          'Daily, Weekly, and Monthly Lead Output',
+          'Day, Week, and Month in the Life Of a role',
+          'Data, Insights, Leads, and Operations',
+          'Dialer, Inbound, Live, and Offline metrics'
+        ],
+        answer: 1,
+        explanation: 'DILO/WILO/MILO maps out the daily, weekly, and monthly rhythms and responsibilities for each role.'
+      },
+      {
+        q: 'Which practice is essential for maintaining good LeadSquared (LSQ) hygiene?',
+        options: [
+          'Leaving hot leads without a follow-up task',
+          'Updating notes once at the end of the month',
+          'Logging disposition notes promptly and keeping a scheduled next task',
+          'Creating duplicate leads for every callback'
+        ],
+        answer: 2,
+        explanation: 'Prompt disposition notes and scheduled next tasks prevent lead leakage and ensure smooth follow-ups.'
+      },
+      {
+        q: 'What is the main purpose of the Desserts stage (Day 6–7)?',
+        options: [
+          'Initial Outlook setup',
+          'Learning assessments, quizzes, and readiness sign-off',
+          'Installing Slash dialer',
+          'First-day welcome orientation'
+        ],
+        answer: 1,
+        explanation: 'Desserts (Day 6–7) validates onboarding readiness through assessments and tracked results.'
+      },
+      {
+        q: 'If Varsity AI does not have an answer inside the Knowledge Brain, what should the new joiner do?',
+        options: [
+          'Guess the policy and proceed',
+          'Check with their trainer or reporting manager',
+          'Ignore the question',
+          'Delete the lead from LSQ'
+        ],
+        answer: 1,
+        explanation: 'When information is outside the Knowledge Brain, always verify with your trainer or reporting manager.'
+      }
+    ];
+
+    const DEFAULT_KNOWLEDGE_BASE = [
+      {
+        id: 'kb1',
+        title: 'Four-Stage Onboarding Timeline',
+        stage: 'Starters',
+        role: 'All Roles',
+        content: 'Toprankers onboarding follows a 4-stage journey over 7 days: Starters (Day 1–2: Welcome, culture, Outlook, LSQ & Slash setup), Main Course (Day 3–5: Deep-dive on LSQ workflows, Slash calling, DILO/WILO/MILO frameworks, center ops & fee hygiene), Side Dish (Day 5–6: Practical tips, scripts, checklists & hands-on assignments), and Desserts (Day 6–7: Learning assessments, tracked quiz scores & readiness sign-off).'
+      },
+      {
+        id: 'kb2',
+        title: 'DILO / WILO / MILO Framework',
+        stage: 'Main Course',
+        role: 'All Roles',
+        content: 'DILO (Day in the Life Of) covers daily routines like morning huddles, calling blocks, LSQ updates, and EOD reporting. WILO (Week in the Life Of) covers weekly pipeline audits, conversion reviews, and coaching. MILO (Month in the Life Of) covers monthly target closure, fee/autodebit hygiene, and retention reviews.'
+      },
+      {
+        id: 'kb3',
+        title: 'LeadSquared (LSQ) Hygiene SOP',
+        stage: 'Main Course',
+        role: 'Academic Counselor',
+        content: 'Always log a clear disposition and call note within 2 minutes of finishing a call. Every hot or warm lead must have a scheduled follow-up task with date and time. Clear overdue tasks before 11:00 AM daily and never create duplicate leads.'
+      },
+      {
+        id: 'kb4',
+        title: 'Slash Calling Etiquette',
+        stage: 'Side Dish',
+        role: 'Academic Counselor',
+        content: 'Greet students/parents warmly, mention Toprankers, and ask 2 discovery questions about their target exam before pitching. Confirm exact callback times and follow up with a concise WhatsApp summary.'
+      },
+      {
+        id: 'kb5',
+        title: 'Center Operations & Autodebit Hygiene',
+        stage: 'Main Course',
+        role: 'Operations Manager',
+        content: 'Verify payment proofs before batch allocation. Track pending autodebit mandates proactively and escalate any fee or mandate discrepancy within 24 hours to the Ops lead or Finance contact.'
+      },
+      {
+        id: 'kb6',
+        title: 'Desserts Stage Assessments',
+        stage: 'Desserts',
+        role: 'All Roles',
+        content: 'During Day 6–7 (Desserts stage), new joiners complete interactive multiple-choice assessments covering onboarding timelines, DILO/WILO/MILO, and LSQ hygiene. Results are tracked in the Attempt History panel. Minimum recommended score is 80% before going live.'
+      }
+    ];
+
+    // Load persisted state from localStorage safely
+    function loadState(key, fallback) {
+      try {
+        const raw = localStorage.getItem('tr_varsity_' + key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+    function saveState(key, val) {
+      try { localStorage.setItem('tr_varsity_' + key, JSON.stringify(val)); } catch (e) {}
+    }
+
+    let state = {
+      view: 'dashboard',
+      role: loadState('role', 'Academic Counselor'),
+      user: loadState('user', null),
+      sheetUrl: loadState('sheetUrl', ''),
+      activeStage: 'Starters',
+      completedModules: loadState('completedModules', []),
+      submissions: loadState('submissions', {}),
+      quizHistory: loadState('quizHistory', []),
+      knowledgeBase: loadState('kb', DEFAULT_KNOWLEDGE_BASE),
+      chatHistory: [
+        {
+          role: 'assistant',
+          text: 'Welcome aboard to Toprankers Varsity AI! Ask me anything about your Day 1–7 onboarding, DILO/WILO/MILO, LeadSquared (LSQ) hygiene, or any SOP your trainer has added to the Knowledge Brain.'
+        }
+      ],
+      theme: loadState('theme', 'light')
+    };
+
+    // Quiz runtime state
+    let quizAnswers = {};
+    let quizSubmitted = false;
+
+    // Default fallback Google Apps Script URL (Paste your live URL here before uploading to GitHub!)
+    const DEFAULT_SHEET_URL = '';
+
+    // =========================================================================
+    // NEW JOINER PROFILE & GOOGLE SHEETS LIVE TRACKING
+    // =========================================================================
+    function openUserModal() {
+      if (state.user) {
+        document.getElementById('user-name-input').value = state.user.name || '';
+        document.getElementById('user-email-input').value = state.user.email || '';
+        document.getElementById('user-role-input').value = state.role || 'Academic Counselor';
+      }
+      document.getElementById('user-login-modal').classList.remove('hidden');
+    }
+
+    function saveUserProfile(e) {
+      e.preventDefault();
+      const name = document.getElementById('user-name-input').value.trim();
+      const email = document.getElementById('user-email-input').value.trim();
+      const role = document.getElementById('user-role-input').value;
+      if (!name || !email) return;
+
+      state.user = { name, email };
+      state.role = role;
+      saveState('user', state.user);
+      saveState('role', role);
+
+      document.getElementById('user-login-modal').classList.add('hidden');
+      syncRoleUI();
+      renderAll();
+      showToast(`Welcome aboard, ${name}!`);
+      syncProgressToSheet('Check-In');
+    }
+
+    function saveSheetUrl() {
+      const url = document.getElementById('sheet-url-input').value.trim();
+      state.sheetUrl = url;
+      saveState('sheetUrl', url);
+      updateSheetStatusUI();
+      showToast(url ? 'Google Sheets tracking URL saved!' : 'Tracking URL cleared.', 'info');
+    }
+
+    function updateSheetStatusUI() {
+      const activeUrl = state.sheetUrl || DEFAULT_SHEET_URL;
+      const input = document.getElementById('sheet-url-input');
+      const badge = document.getElementById('sheet-status-badge');
+      if (input) input.value = state.sheetUrl || DEFAULT_SHEET_URL;
+      if (badge) {
+        badge.textContent = activeUrl ? 'Connected' : 'Not Connected';
+        badge.className = `text-[10px] font-bold px-2 py-0.5 rounded-full ${
+          activeUrl
+            ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'
+            : 'bg-slate-200 dark:bg-zinc-700 text-slate-600 dark:text-zinc-300'
+        }`;
+      }
+    }
+
+    async function syncProgressToSheet(eventName) {
+      const targetUrl = state.sheetUrl || DEFAULT_SHEET_URL;
+      if (!targetUrl || !state.user) return;
+
+      const totalMod = DEFAULT_MODULES.length;
+      const doneMod = state.completedModules.length;
+      const totalAssign = DEFAULT_ASSIGNMENTS.length;
+      const doneAssign = Object.keys(state.submissions).length;
+      const bestScore = state.quizHistory.length
+        ? Math.max(...state.quizHistory.map(h => h.pct)) + '%'
+        : 'Not Taken';
+      const pct = Math.round(((doneMod + doneAssign + (state.quizHistory.length ? 1 : 0)) / (totalMod + totalAssign + 1)) * 100);
+
+      const payload = {
+        timestamp: new Date().toLocaleString(),
+        name: state.user.name,
+        email: state.user.email,
+        role: state.role,
+        event: eventName,
+        progressPct: pct + '%',
+        modulesDone: `${doneMod}/${totalMod}`,
+        assignmentsDone: `${doneAssign}/${totalAssign}`,
+        bestQuizScore: bestScore
+      };
+
+      try {
+        await fetch(targetUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      } catch (err) {
+        // Silent fail to keep UI smooth if offline
+      }
+    }
+
+    // Trainer Access Control (Demo PIN: 2026 — Limited to Modules Only)
+    const TRAINER_PIN = '2026';
+    let isTrainerAuthenticated = false;
+
+    function openTrainerModal() {
+      if (isTrainerAuthenticated) {
+        navigate('admin');
+        return;
+      }
+      document.getElementById('trainer-pin-input').value = '';
+      document.getElementById('trainer-pin-error').classList.add('hidden');
+      document.getElementById('trainer-pin-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('trainer-pin-input').focus(), 50);
+    }
+
+    function closeTrainerModal() {
+      document.getElementById('trainer-pin-modal').classList.add('hidden');
+    }
+
+    function verifyTrainerPin(e) {
+      e.preventDefault();
+      const val = document.getElementById('trainer-pin-input').value.trim();
+      if (val === TRAINER_PIN) {
+        isTrainerAuthenticated = true;
+        closeTrainerModal();
+        showToast('Trainer unlocked: Modules panel only');
+        navigate('admin');
+      } else {
+        document.getElementById('trainer-pin-error').classList.remove('hidden');
+      }
+    }
+
+    function lockAndExitTrainer() {
+      isTrainerAuthenticated = false;
+      showToast('Trainer view locked', 'info');
+      navigate('dashboard');
+    }
+
+    // =========================================================================
+    // INITIALIZATION & NAVIGATION
+    // =========================================================================
+    function init() {
+      if (state.theme === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+      syncRoleUI();
+      renderAll();
+      navigate('dashboard');
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.classList.toggle('dark', state.theme === 'dark');
+      saveState('theme', state.theme);
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function changeRole(newRole) {
+      state.role = newRole;
+      saveState('role', newRole);
+      syncRoleUI();
+      updateSheetStatusUI();
+      renderAll();
+      navigate('dashboard');
+      if (!state.user) {
+        setTimeout(() => openUserModal(), 300);
+      }
+    }
+
+    function syncRoleUI() {
+      const globalSel = document.getElementById('global-role-select');
+      const mobileSel = document.getElementById('mobile-role-select');
+      if (globalSel) globalSel.value = state.role;
+      if (mobileSel) mobileSel.value = state.role;
+      const heroRole = document.getElementById('hero-role-label');
+      if (heroRole) heroRole.textContent = state.role;
+      document.querySelectorAll('.role-inline').forEach(el => el.textContent = state.role);
+      const chip = document.getElementById('user-chip-name');
+      if (chip) chip.textContent = state.user ? state.user.name.split(' ')[0] : 'Sign In';
+    }
+
+    function navigate(viewId) {
+      state.view = viewId;
+      ['dashboard', 'journey', 'assignments', 'assessments', 'admin', 'ai'].forEach(v => {
+        const el = document.getElementById('view-' + v);
+        if (el) el.classList.toggle('hidden', v !== viewId);
+      });
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.getAttribute('data-nav') === viewId;
+        btn.className = `nav-btn px-3 py-2 rounded-xl text-sm font-medium transition-colors ${
+          active
+            ? 'bg-brand-light dark:bg-[#FF5A3D]/20 text-brand dark:text-[#FF7D66] font-bold'
+            : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+        }`;
+      });
+      const fab = document.getElementById('fab-ai');
+      if (fab) fab.classList.toggle('hidden', viewId === 'ai');
+      if (viewId === 'admin') updateSheetStatusUI();
+    }
+
+    function startTodaysLearning() {
+      state.activeStage = 'Starters';
+      renderJourney();
+      navigate('journey');
+    }
+
+    function renderAll() {
+      renderDashboard();
+      renderJourney();
+      renderAssignments();
+      renderQuiz();
+      renderKnowledgeBase();
+      renderChat();
+    }
+
+    function renderDashboard() {
+      const totalMod = DEFAULT_MODULES.length;
+      const doneMod = state.completedModules.length;
+      const totalAssign = DEFAULT_ASSIGNMENTS.length;
+      const doneAssign = Object.keys(state.submissions).length;
+      const bestScore = state.quizHistory.length
+        ? Math.max(...state.quizHistory.map(h => h.pct)) + '%'
+        : '--';
+      const pct = Math.round(((doneMod + doneAssign + (state.quizHistory.length ? 1 : 0)) / (totalMod + totalAssign + 1)) * 100);
+
+      const pctEl = document.getElementById('dash-progress-pct');
+      const barEl = document.getElementById('dash-progress-bar');
+      const modEl = document.getElementById('dash-modules-done');
+      const assignEl = document.getElementById('dash-assign-done');
+      const quizEl = document.getElementById('dash-quiz-score');
+      if (pctEl) pctEl.textContent = pct + '%';
+      if (barEl) barEl.style.width = pct + '%';
+      if (modEl) modEl.textContent = `${doneMod}/${totalMod}`;
+      if (assignEl) assignEl.textContent = `${doneAssign}/${totalAssign}`;
+      if (quizEl) quizEl.textContent = bestScore;
+
+      const timeline = document.getElementById('timeline-cards');
+      if (!timeline) return;
+      timeline.innerHTML = STAGES.map((st, idx) => {
+        const mods = DEFAULT_MODULES.filter(m => m.stage === st.id);
+        const done = mods.filter(m => state.completedModules.includes(m.id)).length;
+        return `
+          <button onclick="state.activeStage='${st.id}'; renderJourney(); navigate('journey');" class="text-left p-5 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-slate-50/60 dark:bg-zinc-800/40 hover:border-brand transition-all space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-brand">Stage ${idx + 1}</span>
+              <span class="text-[11px] font-semibold text-slate-500 dark:text-zinc-400">${st.days}</span>
+            </div>
+            <h3 class="font-bold text-ink dark:text-white">${st.label}</h3>
+            <p class="text-xs text-slate-500 dark:text-zinc-400 line-clamp-2">${st.purpose}</p>
+            <div class="pt-1 text-xs font-semibold text-slate-700 dark:text-zinc-300">${done}/${mods.length} modules done</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderJourney() {
+      const stepper = document.getElementById('stage-stepper');
+      const banner = document.getElementById('stage-purpose-banner');
+      const container = document.getElementById('modules-container');
+      if (!stepper || !banner || !container) return;
+
+      stepper.innerHTML = STAGES.map((st, idx) => {
+        const active = state.activeStage === st.id;
+        return `
+          <button onclick="state.activeStage='${st.id}'; renderJourney();" class="p-3.5 rounded-2xl border text-left transition-all ${
+            active
+              ? 'bg-brand text-white border-brand shadow-md'
+              : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:border-brand/50'
+          }">
+            <div class="text-[10px] font-bold uppercase tracking-wider opacity-80">Stage ${idx + 1} • ${st.days}</div>
+            <div class="font-bold text-sm mt-0.5">${st.label}</div>
+          </button>
+        `;
+      }).join('');
+
+      const activeObj = STAGES.find(s => s.id === state.activeStage) || STAGES[0];
+      banner.innerHTML = `
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-brand">${activeObj.days}</span>
+          <h2 class="text-lg font-extrabold text-ink dark:text-white">${activeObj.label}</h2>
+          <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">${activeObj.purpose}</p>
+        </div>
+      `;
+
+      const mods = DEFAULT_MODULES.filter(m => m.stage === state.activeStage);
+      container.innerHTML = mods.map(m => {
+        const done = state.completedModules.includes(m.id);
+        return `
+          <div class="p-5 rounded-2xl border ${done ? 'border-emerald-300 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/20' : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900'} space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="text-[11px] font-semibold text-slate-500">${m.day} • ${m.duration} • ${m.role}</div>
+                <h3 class="font-bold text-ink dark:text-white mt-0.5">${m.title}</h3>
+              </div>
+              <button onclick="toggleModuleComplete('${m.id}')" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold ${done ? 'bg-emerald-600 text-white' : 'bg-brand-light text-brand hover:bg-brand hover:text-white'} transition-colors">
+                ${done ? 'Completed ✓' : 'Mark Done'}
+              </button>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${m.summary}</p>
+            <ul class="space-y-1">
+              ${m.points.map(p => `<li class="text-xs text-slate-500 dark:text-slate-400">• ${p}</li>`).join('')}
+            </ul>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleModuleComplete(id) {
+      if (state.completedModules.includes(id)) {
+        state.completedModules = state.completedModules.filter(m => m !== id);
+      } else {
+        state.completedModules.push(id);
+      }
+      saveState('completedModules', state.completedModules);
+      renderJourney();
+      renderDashboard();
+      syncProgressToSheet(`Module Updated (${id})`);
+    }
+
+    function renderAssignments() {
+      const bpGrid = document.getElementById('best-practices-grid');
+      const list = document.getElementById('assignments-list');
+      if (!bpGrid || !list) return;
+
+      bpGrid.innerHTML = BEST_PRACTICES.map(bp => `
+        <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-2.5">
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300">${bp.tag}</span>
+          <h3 class="font-bold text-sm text-ink dark:text-white">${bp.title}</h3>
+          <ul class="space-y-1.5">
+            ${bp.tips.map(t => `<li class="text-xs text-slate-600 dark:text-slate-300">• ${t}</li>`).join('')}
+          </ul>
+        </div>
+      `).join('');
+
+      list.innerHTML = DEFAULT_ASSIGNMENTS.map(a => {
+        const sub = state.submissions[a.id] || '';
+        return `
+          <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-bold text-sm text-ink dark:text-white">${a.title}</h3>
+              ${sub ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">Submitted</span>' : ''}
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-300">${a.prompt}</p>
+            <textarea id="assign-input-${a.id}" rows="2" placeholder="Write your answer here..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs focus:outline-none focus:ring-2 focus:ring-brand">${escapeHtml(sub)}</textarea>
+            <button onclick="submitAssignment('${a.id}')" class="px-4 py-2 rounded-xl bg-brand hover:bg-brand-hover text-white text-xs font-bold transition-colors">Save Submission</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function submitAssignment(id) {
+      const val = document.getElementById('assign-input-' + id)?.value.trim();
+      if (!val) {
+        showToast('Please write your response before submitting.', 'error');
+        return;
+      }
+      state.submissions[id] = val;
+      saveState('submissions', state.submissions);
+      renderAssignments();
+      renderDashboard();
+      showToast('Assignment submitted successfully!');
+      syncProgressToSheet(`Assignment Submitted (${id})`);
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      const historyEl = document.getElementById('quiz-history-list');
+      if (!container || !historyEl) return;
+
+      container.innerHTML = QUIZ_QUESTIONS.map((q, i) => `
+        <div class="pb-5 mb-5 border-b border-slate-100 dark:border-slate-800 last:border-b-0 last:mb-0 last:pb-0 space-y-2.5">
+          <div class="text-sm font-bold text-ink dark:text-white">${i + 1}. ${q.q}</div>
+          <div class="space-y-1.5">
+            ${q.options.map((opt, oi) => {
+              const selected = quizAnswers[i] === oi;
+              let cls = 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800';
+              if (quizSubmitted) {
+                if (oi === q.answer) cls = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-200';
+                else if (selected) cls = 'border-red-400 bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300';
+              } else if (selected) {
+                cls = 'border-brand bg-brand-light dark:bg-[#FF5A3D]/20 text-brand';
+              }
+              return `
+                <button type="button" ${quizSubmitted ? 'disabled' : ''} onclick="quizAnswers[${i}]=${oi}; renderQuiz();" class="w-full text-left px-3.5 py-2.5 rounded-xl border text-xs font-medium transition-colors ${cls}">
+                  ${opt}
+                </button>
+              `;
+            }).join('')}
+          </div>
+          ${quizSubmitted ? `<p class="text-[11px] text-slate-500 dark:text-slate-400">${q.explanation}</p>` : ''}
+        </div>
+      `).join('') + `
+        <div class="pt-4 flex items-center gap-3">
+          ${quizSubmitted
+            ? `<button onclick="quizAnswers={}; quizSubmitted=false; renderQuiz();" class="px-5 py-2.5 rounded-xl bg-black dark:bg-white text-white dark:text-black text-xs font-bold">Retake Quiz</button>`
+            : `<button onclick="submitQuiz()" class="px-5 py-2.5 rounded-xl bg-brand hover:bg-brand-hover text-white text-xs font-bold">Submit Assessment</button>`
+          }
+        </div>
+      `;
+
+      historyEl.innerHTML = state.quizHistory.length
+        ? state.quizHistory.map(h => `
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-between">
+              <div>
+                <div class="text-xs font-bold text-ink dark:text-white">${h.pct}% (${h.score}/${h.total})</div>
+                <div class="text-[10px] text-slate-500">${h.role} • ${h.time}</div>
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${h.pct >= 80 ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">${h.pct >= 80 ? 'Pass' : 'Review'}</span>
+            </div>
+          `).join('')
+        : `<p class="text-xs text-slate-400">No attempts yet.</p>`;
+    }
+
+    function submitQuiz() {
+      if (Object.keys(quizAnswers).length < QUIZ_QUESTIONS.length) {
+        showToast('Please answer all questions before submitting.', 'error');
+        return;
+      }
+      quizSubmitted = true;
+      const score = QUIZ_QUESTIONS.reduce((acc, item, i) => acc + (quizAnswers[i] === item.answer ? 1 : 0), 0);
+      const pct = Math.round((score / QUIZ_QUESTIONS.length) * 100);
+      state.quizHistory.unshift({
+        score,
+        total: QUIZ_QUESTIONS.length,
+        pct,
+        role: state.role,
+        time: new Date().toLocaleString([], { dateStyle: 'short', timeStyle: 'short' })
+      });
+      saveState('quizHistory', state.quizHistory);
+      renderQuiz();
+      renderDashboard();
+      showToast(`Assessment graded: ${pct}%`);
+      syncProgressToSheet(`Quiz Completed (${pct}%)`);
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const el = document.createElement('div');
+      const color = type === 'error' ? 'bg-red-600' : type === 'info' ? 'bg-slate-800' : 'bg-emerald-600';
+      el.className = `${color} text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg pointer-events-auto fade-in`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }
+
+    // =========================================================================
+    // VIEW 5: TRAINER ADMIN (KNOWLEDGE BRAIN)
+    // =========================================================================
+    function setSourceType(type) {
+      document.getElementById('kb-type').value = type;
+      document.querySelectorAll('.stype-btn').forEach(btn => {
+        const active = btn.getAttribute('data-stype') === type;
+        btn.className = `stype-btn px-2 py-2 rounded-xl border text-xs font-bold transition-all ${
+          active
+            ? 'bg-brand text-white border-brand'
+            : 'bg-slate-50 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 border-slate-200 dark:border-zinc-700'
+        }`;
+      });
+      const urlGroup = document.getElementById('kb-url-group');
+      const fileGroup = document.getElementById('kb-file-group');
+      const urlLabel = document.getElementById('kb-url-label');
+      const contentLabel = document.getElementById('kb-content-label');
+
+      if (type === 'document') {
+        urlGroup.classList.add('hidden');
+        fileGroup.classList.remove('hidden');
+        contentLabel.textContent = 'SOP / Document Content';
+      } else if (type === 'video') {
+        urlGroup.classList.remove('hidden');
+        fileGroup.classList.add('hidden');
+        urlLabel.textContent = 'Video URL (YouTube, Loom, Drive, SharePoint)';
+        contentLabel.textContent = 'Video Summary / Transcript Notes';
+      } else {
+        urlGroup.classList.remove('hidden');
+        fileGroup.classList.add('hidden');
+        urlLabel.textContent = 'Reference Link (Notion, Google Doc, PDF)';
+        contentLabel.textContent = 'Key Notes / Summary';
+      }
+    }
+
+    function handleKnowledgeFileUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      readUploadedFile(file);
+    }
+
+    function handleDragOver(e) {
+      e.preventDefault();
+      e.currentTarget.classList.add('border-brand', 'bg-brand-light/50');
+    }
+
+    function handleDragLeave(e) {
+      e.preventDefault();
+      e.currentTarget.classList.remove('border-brand', 'bg-brand-light/50');
+    }
+
+    function handleFileDrop(e) {
+      e.preventDefault();
+      e.currentTarget.classList.remove('border-brand', 'bg-brand-light/50');
+      const file = e.dataTransfer?.files?.[0];
+      if (!file) return;
+      readUploadedFile(file);
+    }
+
+    function readUploadedFile(file) {
+      const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+
+      if (isPdf) {
+        if (!window.pdfjsLib) {
+          showToast('PDF reader library is still loading. Please try again in a second.', 'error');
+          return;
+        }
+        showToast(`Extracting text from "${file.name}"...`, 'info');
+        const reader = new FileReader();
+        reader.onload = async function(e) {
+          try {
+            const typedArray = new Uint8Array(e.target.result);
+            const pdf = await pdfjsLib.getDocument({ data: typedArray }).promise;
+            let fullText = '';
+            const maxPages = Math.min(pdf.numPages, 30);
+            for (let pageNum = 1; pageNum <= maxPages; pageNum++) {
+              const page = await pdf.getPage(pageNum);
+              const content = await page.getTextContent();
+              const pageText = content.items.map(item => item.str).join(' ');
+              fullText += pageText + '\n\n';
+            }
+            const cleanText = fullText.trim();
+            if (!cleanText) {
+              showToast('No selectable text found (this PDF may be a scanned image).', 'error');
+              return;
+            }
+            document.getElementById('kb-content').value = cleanText.slice(0, 12000);
+            if (!document.getElementById('kb-title').value.trim()) {
+              document.getElementById('kb-title').value = file.name.replace(/\.pdf$/i, '');
+            }
+            showToast(`Extracted text from "${file.name}" (${pdf.numPages} page${pdf.numPages > 1 ? 's' : ''})!`);
+          } catch (err) {
+            showToast('Could not read PDF. Try copying and pasting the text directly.', 'error');
+          }
+        };
+        reader.readAsArrayBuffer(file);
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const text = e.target.result || '';
+        document.getElementById('kb-content').value = text.slice(0, 12000);
+        if (!document.getElementById('kb-title').value.trim()) {
+          document.getElementById('kb-title').value = file.name.replace(/\.(txt|md|csv)$/i, '');
+        }
+        showToast(`Loaded "${file.name}" into editor!`, 'info');
+      };
+      reader.readAsText(file);
+    }
+
+    function exportKnowledgeForGithub() {
+      const code = `const DEFAULT_KNOWLEDGE_BASE = ${JSON.stringify(state.knowledgeBase, null, 2)};`;
+      const ta = document.createElement('textarea');
+      ta.value = code;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied! Paste into DEFAULT_KNOWLEDGE_BASE in index.html on GitHub.');
+      } catch (err) {
+        showToast('Could not copy automatically. Try Export JSON.', 'error');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function downloadKnowledgeJson() {
+      const blob = new Blob([JSON.stringify(state.knowledgeBase, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'toprankers-knowledge-base.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Downloaded toprankers-knowledge-base.json');
+    }
+
+    function importKnowledgeJson(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!Array.isArray(parsed)) throw new Error('Invalid format');
+          state.knowledgeBase = parsed;
+          saveState('kb', state.knowledgeBase);
+          renderKnowledgeBase();
+          showToast(`Imported ${parsed.length} knowledge sources!`);
+        } catch (err) {
+          showToast('Invalid JSON file. Please use a valid export.', 'error');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function renderKnowledgeBase() {
+      const fStage = document.getElementById('kb-filter-stage').value;
+      const fRole = document.getElementById('kb-filter-role').value;
+
+      const filtered = state.knowledgeBase.filter(item => {
+        const matchStage = fStage === 'ALL' || item.stage === fStage;
+        const matchRole = fRole === 'ALL' || item.role === fRole;
+        return matchStage && matchRole;
+      });
+
+      document.getElementById('kb-filtered-count').textContent = filtered.length;
+      document.getElementById('dash-kb-count').textContent = state.knowledgeBase.length;
+      document.getElementById('ai-kb-count').textContent = state.knowledgeBase.length;
+
+      const list = document.getElementById('kb-list');
+      if (!filtered.length) {
+        list.innerHTML = `<div class="text-xs text-slate-400 text-center py-8">No entries match the current filters.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(item => {
+        const sType = item.type || 'document';
+        const typeBadge = sType === 'video'
+          ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300">Video</span>'
+          : sType === 'link'
+            ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300">Ref Link</span>'
+            : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-700 dark:bg-zinc-700 dark:text-zinc-200">Document</span>';
+
+        return `
+          <div class="p-4 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-800/40 space-y-2">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="text-sm font-bold text-ink dark:text-white">${escapeHtml(item.title)}</h3>
+                <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                  ${typeBadge}
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-light dark:bg-[#FF5A3D]/20 text-brand dark:text-[#FF7D66]">${item.stage}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-200 dark:bg-zinc-700 text-slate-700 dark:text-zinc-200">${item.role}</span>
+                </div>
+              </div>
+              <button onclick="deleteKnowledgeEntry('${item.id}')" class="text-xs font-semibold text-red-500 hover:text-red-700 px-2 py-1 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors">Delete</button>
+            </div>
+            ${item.url ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-brand hover:underline break-all">↗ ${escapeHtml(item.url)}</a>` : ''}
+            <p class="text-xs text-slate-600 dark:text-zinc-300 leading-relaxed">${escapeHtml(item.content)}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addKnowledgeEntry(e) {
+      e.preventDefault();
+      const type = document.getElementById('kb-type').value;
+      const title = document.getElementById('kb-title').value.trim();
+      const url = document.getElementById('kb-url').value.trim();
+      const stage = document.getElementById('kb-stage').value;
+      const role = document.getElementById('kb-role').value;
+      const content = document.getElementById('kb-content').value.trim();
+      if (!title || !content) return;
+
+      state.knowledgeBase.unshift({
+        id: 'kb_' + Date.now(),
+        type,
+        title,
+        url: type === 'document' ? '' : url,
+        stage,
+        role,
+        content
+      });
+      saveState('kb', state.knowledgeBase);
+      document.getElementById('kb-form').reset();
+      setSourceType('document');
+      renderKnowledgeBase();
+      showToast('Knowledge source saved & synced with Varsity AI!');
+    }
+
+    function deleteKnowledgeEntry(id) {
+      state.knowledgeBase = state.knowledgeBase.filter(item => item.id !== id);
+      saveState('kb', state.knowledgeBase);
+      renderKnowledgeBase();
+      showToast('Entry removed from Knowledge Brain', 'info');
+    }
+
+    // =========================================================================
+    // VIEW 6: AI Q&A ASSISTANT (GEMINI API + GROUNDED KNOWLEDGE BRAIN)
+    // =========================================================================
+    function renderChat() {
+      const box = document.getElementById('chat-messages');
+      box.innerHTML = state.chatHistory.map(msg => {
+        const isUser = msg.role === 'user';
+        return `
+          <div class="flex ${isUser ? 'justify-end' : 'justify-start'}">
+            <div class="max-w-[85%] sm:max-w-[75%] rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-sm ${
+              isUser
+                ? 'bg-brand text-white rounded-br-sm'
+                : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 rounded-bl-sm'
+            }">
+              ${msg.isLoading
+                ? `<div class="flex items-center gap-1.5 py-1"><span class="w-2 h-2 rounded-full bg-slate-400 typing-dot"></span><span class="w-2 h-2 rounded-full bg-slate-400 typing-dot"></span><span class="w-2 h-2 rounded-full bg-slate-400 typing-dot"></span></div>`
+                : formatSimpleMarkdown(escapeHtml(msg.text))
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function clearChat() {
+      state.chatHistory = [
+        {
+          role: 'assistant',
+          text: 'Chat cleared. Ask me anything grounded in the Toprankers Varsity Knowledge Brain!'
+        }
+      ];
+      renderChat();
+    }
+
+    function sendQuickPrompt(text) {
+      navigate('ai');
+      document.getElementById('chat-input').value = text;
+      askAI(text);
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('chat-input');
+      const query = input.value.trim();
+      if (!query) return;
+      input.value = '';
+      askAI(query);
+    }
+
+    async function askAI(userQuery) {
+      const sendBtn = document.getElementById('chat-send-btn');
+      state.chatHistory.push({ role: 'user', text: userQuery });
+      state.chatHistory.push({ role: 'assistant', text: '', isLoading: true });
+      renderChat();
+      sendBtn.disabled = true;
+
+      // Build live grounded context from the Knowledge Brain (including URLs & source types)
+      const kbContext = state.knowledgeBase.map((entry, idx) =>
+        `[${idx + 1}] Type: ${(entry.type || 'document').toUpperCase()} | Title: ${entry.title} | Stage: ${entry.stage} | Role: ${entry.role}${entry.url ? ` | Link: ${entry.url}` : ''}\nContent: ${entry.content}`
+      ).join('\n\n');
+
+      const systemPrompt = `You are "toprankers. Varsity AI", a helpful onboarding assistant for new joiners at Toprankers.
+The current user's role is: ${state.role}.
+STRICT RULE: Answer ONLY using the Knowledge Brain entries provided below. Always cite the exact source title (and include the video/reference link if one exists).
+If the answer is NOT present in the Knowledge Brain entries below, politely say: "I don't have that information in the current Knowledge Brain yet. Please check with your trainer or reporting manager."
+
+--- KNOWLEDGE BRAIN ---
+${kbContext}
+--- END KNOWLEDGE BRAIN ---`;
+
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const payload = {
+        contents: [{ parts: [{ text: userQuery }] }],
+        systemInstruction: { parts: [{ text: systemPrompt }] }
+      };
+
+      let replyText = '';
+      try {
+        const res = await fetchWithBackoff(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        replyText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      } catch (err) {
+        replyText = '';
+      }
+
+      // Remove loading bubble
+      state.chatHistory.pop();
+
+      if (!replyText) {
+        replyText = localFallbackAnswer(userQuery);
+      }
+
+      state.chatHistory.push({ role: 'assistant', text: replyText });
+      renderChat();
+      sendBtn.disabled = false;
+    }
+
+    async function fetchWithBackoff(url, options, retries = 3, delay = 800) {
+      for (let i = 0; i < retries; i++) {
+        const response = await fetch(url, options);
+        if (response.ok) return response;
+        if (i < retries - 1) {
+          await new Promise(r => setTimeout(r, delay * Math.pow(2, i)));
+        }
+      }
+      throw new Error('Request failed');
+    }
+
+    // Simple keyword fallback if API key/runtime is unavailable offline
+    function localFallbackAnswer(query) {
+      const q = query.toLowerCase();
+      const keywords = q.split(/\W+/).filter(w => w.length > 2);
+      let best = null;
+      let bestScore = 0;
+      for (const entry of state.knowledgeBase) {
+        const hay = `${entry.title} ${entry.stage} ${entry.role} ${entry.content}`.toLowerCase();
+        const score = keywords.reduce((sum, kw) => sum + (hay.includes(kw) ? 1 : 0), 0);
+        if (score > bestScore) {
+          bestScore = score;
+          best = entry;
+        }
+      }
+      if (best && bestScore >= 1) {
+        return `**${best.title}** (${best.stage} • ${best.role}):\n${best.content}`;
+      }
+      return "I don't have that information in the current Knowledge Brain yet. Please check with your trainer or reporting manager.";
+    }
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatSimpleMarkdown(text) {
+      return text
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\n/g, '<br />');
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
