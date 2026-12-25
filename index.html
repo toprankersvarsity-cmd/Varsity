@@ -444,7 +444,7 @@
             </div>
 
             <!-- File Upload Input (shown for Document) -->
-            <div id="kb-file-group">
+            <div id="kb-file-group" class="space-y-2">
               <label class="block text-xs font-semibold text-slate-700 dark:text-zinc-300 mb-1">Drag &amp; Drop or Choose File (.pdf, .txt, .md, .csv)</label>
               <label for="kb-file" id="kb-dropzone" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleFileDrop(event)" class="flex flex-col items-center justify-center w-full p-4 border-2 border-dashed border-slate-300 dark:border-zinc-700 rounded-2xl bg-slate-50 dark:bg-zinc-800/50 hover:border-brand hover:bg-brand-light/40 dark:hover:bg-[#FF5A3D]/10 cursor-pointer transition-all text-center">
                 <svg class="w-6 h-6 text-brand mb-1.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
@@ -452,6 +452,14 @@
                 <span class="text-[10px] text-slate-400 mt-0.5">Extracts clean text from PDFs &amp; auto-fills Title</span>
                 <input id="kb-file" type="file" accept=".pdf,.txt,.md,.csv" onchange="handleKnowledgeFileUpload(event)" class="hidden" />
               </label>
+
+              <!-- Bulk Folder / Multi-File Upload -->
+              <label for="kb-folder" class="flex items-center justify-center gap-2 w-full py-2.5 px-3 rounded-xl border border-brand/40 bg-brand-light/60 dark:bg-[#FF5A3D]/15 text-brand dark:text-[#FF7D66] text-xs font-bold cursor-pointer hover:bg-brand-light transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                <span>Upload Folder (Bulk Files → Same Stage &amp; Role)</span>
+                <input id="kb-folder" type="file" webkitdirectory directory multiple accept=".pdf,.txt,.md,.csv" onchange="handleFolderUpload(event)" class="hidden" />
+              </label>
+              <p class="text-[10px] text-slate-400 leading-tight">Tip: Select <strong>Stage</strong> &amp; <strong>Target Role</strong> below first, then pick a folder to import all files at once.</p>
             </div>
 
             <div class="grid grid-cols-2 gap-3">
@@ -567,10 +575,10 @@
         <!-- Quick Prompts -->
         <div class="px-5 py-2.5 border-b border-slate-100 dark:border-slate-800 flex items-center gap-2 overflow-x-auto custom-scroll">
           <span class="text-[11px] font-semibold text-slate-400 shrink-0">Try asking:</span>
-          <button onclick="sendQuickPrompt('What do I learn on Day 1–2?')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-brand-light dark:bg-blue-900/40 text-brand dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/60 transition-colors">What do I learn on Day 1–2?</button>
-          <button onclick="sendQuickPrompt('What is DILO/WILO/MILO?')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-brand-light dark:bg-blue-900/40 text-brand dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/60 transition-colors">What is DILO/WILO/MILO?</button>
-          <button onclick="sendQuickPrompt('How do I maintain LSQ hygiene?')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-brand-light dark:bg-blue-900/40 text-brand dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/60 transition-colors">How do I maintain LSQ hygiene?</button>
-          <button onclick="sendQuickPrompt('What happens in the Desserts stage?')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-brand-light dark:bg-blue-900/40 text-brand dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/60 transition-colors">What happens in the Desserts stage?</button>
+          <button onclick="sendQuickPrompt('What is Achievers Batch?')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-brand-light dark:bg-blue-900/40 text-brand dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/60 transition-colors">What is Achievers Batch?</button>
+          <button onclick="sendQuickPrompt('What is Prospect lead stage?')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-brand-light dark:bg-blue-900/40 text-brand dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/60 transition-colors">What is Prospect lead stage?</button>
+          <button onclick="sendQuickPrompt('CLAT exam pattern')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-brand-light dark:bg-blue-900/40 text-brand dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/60 transition-colors">CLAT exam pattern</button>
+          <button onclick="sendQuickPrompt('Why choose LegalEdge?')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-brand-light dark:bg-blue-900/40 text-brand dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/60 transition-colors">Why choose LegalEdge?</button>
         </div>
 
         <!-- Chat Messages -->
@@ -580,7 +588,7 @@
 
         <!-- Chat Input -->
         <form onsubmit="handleChatSubmit(event)" class="p-4 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center gap-2">
-          <input id="chat-input" type="text" placeholder="Ask about your role, LSQ, Slash, Day 1–7 schedule, or SOPs..." class="flex-1 px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand" />
+          <input id="chat-input" type="text" placeholder="Ask about your role, CLAT, Achievers Batch, Lead Stages, or SOPs..." class="flex-1 px-4 py-3 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand" />
           <button id="chat-send-btn" type="submit" class="px-5 py-3 rounded-2xl bg-brand hover:bg-brand-hover text-white font-bold text-sm shadow-sm transition-all flex items-center gap-2 disabled:opacity-60">
             <span class="hidden sm:inline">Send</span>
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
@@ -793,49 +801,106 @@
     ];
 
     const DEFAULT_KNOWLEDGE_BASE = [
-      {
-        id: 'kb1',
-        title: 'Four-Stage Onboarding Timeline',
-        stage: 'Starters',
-        role: 'All Roles',
-        content: 'Toprankers onboarding follows a 4-stage journey over 7 days: Starters (Day 1–2: Welcome, culture, Outlook, LSQ & Slash setup), Main Course (Day 3–5: Deep-dive on LSQ workflows, Slash calling, DILO/WILO/MILO frameworks, center ops & fee hygiene), Side Dish (Day 5–6: Practical tips, scripts, checklists & hands-on assignments), and Desserts (Day 6–7: Learning assessments, tracked quiz scores & readiness sign-off).'
-      },
-      {
-        id: 'kb2',
-        title: 'DILO / WILO / MILO Framework',
-        stage: 'Main Course',
-        role: 'All Roles',
-        content: 'DILO (Day in the Life Of) covers daily routines like morning huddles, calling blocks, LSQ updates, and EOD reporting. WILO (Week in the Life Of) covers weekly pipeline audits, conversion reviews, and coaching. MILO (Month in the Life Of) covers monthly target closure, fee/autodebit hygiene, and retention reviews.'
-      },
-      {
-        id: 'kb3',
-        title: 'LeadSquared (LSQ) Hygiene SOP',
-        stage: 'Main Course',
-        role: 'Academic Counselor',
-        content: 'Always log a clear disposition and call note within 2 minutes of finishing a call. Every hot or warm lead must have a scheduled follow-up task with date and time. Clear overdue tasks before 11:00 AM daily and never create duplicate leads.'
-      },
-      {
-        id: 'kb4',
-        title: 'Slash Calling Etiquette',
-        stage: 'Side Dish',
-        role: 'Academic Counselor',
-        content: 'Greet students/parents warmly, mention Toprankers, and ask 2 discovery questions about their target exam before pitching. Confirm exact callback times and follow up with a concise WhatsApp summary.'
-      },
-      {
-        id: 'kb5',
-        title: 'Center Operations & Autodebit Hygiene',
-        stage: 'Main Course',
-        role: 'Operations Manager',
-        content: 'Verify payment proofs before batch allocation. Track pending autodebit mandates proactively and escalate any fee or mandate discrepancy within 24 hours to the Ops lead or Finance contact.'
-      },
-      {
-        id: 'kb6',
-        title: 'Desserts Stage Assessments',
-        stage: 'Desserts',
-        role: 'All Roles',
-        content: 'During Day 6–7 (Desserts stage), new joiners complete interactive multiple-choice assessments covering onboarding timelines, DILO/WILO/MILO, and LSQ hygiene. Results are tracked in the Attempt History panel. Minimum recommended score is 80% before going live.'
-      }
-    ];
+  {
+    "id": "kb_1798234583153",
+    "type": "document",
+    "title": "General Counselling Pitch for LE Counsellors On Call Counselling",
+    "url": "",
+    "stage": "Starters",
+    "role": "All Roles",
+    "content": "General Counselling Pitch for LE Counsellors 4 On Call Counselling  \u0086  Call Opening  Hello! Good morning/Afternoon/Evening Am I speaking with Rahul? (Check the lead name, if no name is given then directly introduce yourself)  \u00a6  NOTE:   Remember, the first 10 seconds of your call are very crucial, students will create your image based on your energy in the call, your pronounciation, command overt the language and how much interest you can create during the call.  T  \"A salesperson tells, a good salesperson explains, and a great salesperson demonstrates.\"  \u00dd  Introduction  Great! My name is <You name> and I am calling you from LegalEdge Toprankers - India's LARGEST and No.1 (Online and Offline) CLAT Prep Brand since 2011 with more than 30 centers in 19 cities at 10+ states accross the country.  \u00a7  (THIS LINE IS MOST IMPORTANT LINE OF YOUR CALL, SOUND VERY CLEAR, CONFIDENT & ENERGETIC. STUDENT WILL MAKE THE DECISION FROM HERE) toprankers.com 1\n\n3.   F   Probing-01  I hope you're doing well today. Can I have your 5 mins? Or is this the right time to talk to you? Now Based on the cases ask:  t  Case-01: I got your registration on the website, so are you looking for/interested in CLAT preparation with us?  t  Case-02: I got your registration on the website, you have registered for our upcoming Scholarship Test, I guess you are looking to do CLAT preparation with us? Can I explain you in detail about this.  t  Case-03: I can check that, you were checking our CLAT 2025/2026 batch pages, I have called you to provide more details on this.  t  Case-04: I can check that you were trying to buy our CLAT 2025/2026 batches, so can I help you with this?  t  Case-05: I can check that you have recently attempted our Free CLAT Mock, can I help you in understanding courses?  t  Case-06: I can check that you were checking our demo classes for CLAT 2025/26 on our batch pages, may I help you in understanding our CLAT 2025/26 courses in details?  \u00a6  NOTE:   The cases taken here are the most important cases from where we get admissions usually, but there can be other scenarios as well, so do check the lead activity before probbing. You can choose the words as per your convenience but the idea to follow the script structure. Keep a check if the student is listening to you or not, keep probbing him/her to respond, and maintaining the energy during the call.  T  \"People dont know what they want untill you show it to them.\"  4.   s   Probing-02 4 Student Info  Before we proceed further, to help you in a better way, I need to verify your details.  1.   \u007f   Your Full name please (Confirm his/her full name, ask for spelling if you are confused)  2.   \u008f   Confirm his/her mail ID (Confirm with spelling if not clear)  3.   \u00be   Your Current class & city   4.   \u0099   Please confirm your number, is this your WhatsApp number as well? If not, then please share that one.  5.   \u0086   Can you share any alternate numbers with us?  \u00a6  NOTE:   You need to have these details to understand what kind of course he/she can buy, also for further discussions you need to have this as a base info. Try to get maximum info from them and add these to your remarks. If the student denies sharing the info, then skip the next part. Sounds very polite, clear voice and there should be check that there's no background noise from your side.  T  \"How do you sell matters. What your process matters. But how your customers feel when they engage with you matters the most.\" toprankers.com 2\n\n5.   \u0011   Probing-03 4 Need Identification  Ask the following questions to understand the student's needs:  6.   D   Who inspired you to pursue Law as a Career?   7.   m   Are you going to appear for CLAT 2025 or CLAT 2026 or any other exam?  8.   \u00ab   Are you going to appear for the first time, or did you already appear for CLAT last year?  9.   \u0082   Do you know the details about CLAT? Do you want me to provide details about the exam, colleges and careers in Law?  10.   A   Are you looking to prepare for CLAT via Online or Offline Coaching?  \u00a6  NOTE:   You need to have these details to understand what the need of the student is; this info will help you understand what course you can pitch him/her. You need to have this info mandatorily if this is the first interaction with him/her. You can change the order of the questions but do not skip any of these questions. Be very curious, listen to the answers given by the student, keep responding in a positive way when he/she reverts to your question. Do not rush in the call, listen very carefully.  T  \"Get closer than ever to your customer. So close, in fact, that you tell what they need well before they realize it themselves.\" toprankers.com 3\n\n6.   a   About LE Brand Intro  11.   \u00b4   From where do you get to know about LegalEdge? 12.   \u0080   Wonderful! I want to share some exciting reasons why LegalEdge is the best choice for your CLAT 2025/26 preparation journey since 2011. Here are some of those many reasons why you should choose LegalEdge for your CLAT preparation journey.  A).   m   Proven Experience of 13+ years: We have trained over 60,000 CLAT aspirants, with 5,000+ selections into National Law Schools. With 13+ years of experience, we know what it takes to succeed.  B).   \u008f   Top-notch Academic Team: Our educators have an average of 5+ years of experience, one of the highest in the industry, ensuring you learn from the best.  C).   \u0082   Comprehensive Booklets: Our 20+ printed booklets, called RSM, cover 100% of the CLAT, AILET, and all the other major law entrance exams. They include theory, 10,000+ practice questions, and past year papers. You won't need anything else - promise!  D).   \u0085   Extensive Testing: We offer 100+ full-length mocks, including 55+ for CLAT and 50+ for AILET and other exams like SLAT, MH-CET, LSAT, etc. Each mock comes with detailed explanations and video analysis for each question.  E).   r   Performance Reports: Our detailed reports provide performance analysis, topic insights, sectional and overall ranks, scores, and difficulty level analysis. It's not just raw data but a student-friendly analysis of your progress.  F).   \u00be   Offline CLAT Preparation: All our online students can write mocks at any of our 30+ LE centers across 19 cities at 9 states across the country every week throughout the year.  G).   \u00dd   Doubt Clearing: Get your doubts resolved quickly in our super-active mentorship and doubt-clearing groups 24X7.  H).   ,   Expert Mentorship (Platinum Batches): Book 1-to- 1 mentorship sessions with our experts and counseling sessions with our in-house psychologist whenever you need them. Empathy is our superpower!  I).   Outstanding Results: We had 1250+ selections and 4 ranks under AIR 10 in CLAT '24. From CLAT '21-23, we achieved AIR 1, 2, and 3 three times in a row. Each year, 1000+ proud LEtians enter NLUs, the highest by any CLAT prep institute in India.  That's why LegalEdge is the ideal choice for your CLAT preparation. The list is long; we have much more to do this. I will share the brochure with you on WhatsApp where you check everything in detail. Are you ready to join us and start your journey to success?  \u00a6  NOTE:   Try to use these pointers in a very strategic manner; you can tell everything, but you can choose to pick the best ones as well based on the discussion going on. Do not make it monotonous or boring, speak with confidence, keep check that student is listening or not. If he/she is already aware about the brand wants to take admission directly, then you skip pointers and can tell only 2-3 pointers.  T  \"A brand is not just a logo, a website or your business card. It's an experience.\" toprankers.com 4\n\n7.   \u00f9   Course Pitching 4 ACHIEVERS Batch  13. Now let me tell you about our Flagship Online Classroom Courses (in case the student has opted for Online Classroom Course):  t  Case-01 (If the student is in 11th class or currently 10th standard and will be moving to 11th standard by coming March 2025): We have 2-years Long Online Classroom Batch for all the 11th Class students who will be appearing for CLAT 2026 which is going to happen in December 2025. We call that batch \"ACHIEVERS\"; the major highlight of this batch is as follows:  1.   ~   Comprehensive Coverage: This batch will cover complete preparation of CLAT, AILET, SLAT, MH-CET, and all the Major Law Entrances scheduled for Session 2026- 27.  2.   A   Regular Live Online Interactive Classes: There will be regular Online Live Interactive classes for 4-5 days a week, daily 1 class on a subject of 1.5 to 2 hours by the team who has produced 4 AIRs under Top 10 AIRs every year since 2016. You can also watch these classes for revision in the recorded format.  3.   \u00eb   Round the Clock Doubt Clearing Support: You will be given access to dedicated Subject-wise Telegram Doubts Clearing Groups where you can ask all your doubts via chat, images, audio anytime anywhere.  4.   \u0085   Most Intense Testing with Best-in-class Performance Reports: With 100+ Full length Mock Tests of CLAT, AILET & Other Law Entrance Tests, we will be providing answer key with detailed explanation & video analysis of each question. You will also be given access to the detailed graphical reports of your mocks ranks, overall score, sectional ranks, comparison with the Rank- 01 to Rank-100. In addition to this, you will get 200+ Sectional & Topic Tests with detailed solutions to give you 360-degree test-prep.  5.   \u00be   Access to Offline Mocks at the Center. If you are living nearby any of our centers, you will be giving Mocks in offline mode in exact CLAT Exam Center like environment with thousands of CLAT aspirants every Sunday just like the real CLAT.  6.   \u0082   Most Comprehensive Study Material: 20+ printed booklets curated by the experts with 10,000+ questions come with this package so that you don't need to buy a page from outside.  7.   ,   Most Caring Team: Our superpower is empathy. Our mentors from NLUs make sure that you don't feel depressed, distracted or stressed anytime during your preparation; that is why we have a dedicated team of mentors for regular 1-to-1 counseling sessions. Also, they are available 24X7 via our exclusive LE Chanakya Mentoring group.  8.   m   Extensive Validity: This batch will be active until 30th June 2026, until the last law entrance exam is over. We will make sure to support you until your last exam.  D  You can now tell that we have 2 types of Online Batches: GOLD & PLATINUM and then explain the difference between both based on the interest of the student. toprankers.com 5"
+  },
+  {
+    "id": "kb_1798234573765",
+    "type": "document",
+    "title": "General Counselling Pitch for LE Counsellors Walkin Counselling",
+    "url": "",
+    "stage": "Starters",
+    "role": "All Roles",
+    "content": "General Counselling Pitch for LE Counsellors — Walkin Counselling  Please use this pitch, with some local modifications if required.  H  Welcoming  Follow the process about Counsellor Etiquettes  P  Opening  Hi, (greet accordingly) this is (your name) from LegalEdge by Toprankers, How can I help you today? (Wait for the completion of their response and after that ask them which exam they are preparing for, if they don't cover it in their response) If the answer is \"I am interested in Law as a career\" or \"I am interested in CLAT\" Great, thank you. If the enquiry is Fresh:   s   (Give the LegalEdge Counselling form to the student/parent and ask them to fill it)   \u0099   Ask basic details for OTP based lead form and fill it while the student fills the counselling form  T  (While asking these details, always start your sentence with \"please\"; for ex: please tell me your good name; please tell me the school you are studying in) (At any of these answers i.e. name, school name, etc. break ice by making statements like \"Wow that's one of the best schools\", \"Nice, you have a unique name\")   \u00b8   Ask the student about the OTP that they must have received for registration of the lead.  \u2705  After entering the OTP, the lead will get registered on Leadsquare and should now be visible in the \"Manage Leads\" section of Leadsquare. Take the form back from the student after they have filled in their basic details.  \u00ed  Counselling  So, tell me, what made you think of pursuing law as a career? (Listen to the answer and respond accordingly) We are glad to know that you are interested in pursuing a career in law.   \u2696   Law is a diverse and dynamic field that offers many opportunities for personal and professional growth.   \u00f9   Whether you want to become a lawyer, a judge, a legal advisor, or a law professor, you need to clear the Common Law Admission Test (CLAT), which is the gateway to the top law colleges in India. Do you know about CLAT? toprankers.com 1"
+  },
+  {
+    "id": "kb_1798234564595",
+    "type": "document",
+    "title": "LE Study Material Details",
+    "url": "",
+    "stage": "Starters",
+    "role": "All Roles",
+    "content": "LE Study Material Details  Rankers Study Material (RSM) 4 20+ Printed Booklets per Subject  Each booklet includes classroom & home assignments, 15,000+ practice questions, and detailed theories & explanations.  \u008e  How Books Are Delivered (Center Students)  01  \u007f  Essentials 4 Provided at the time of admission  02  \u0080  Empower 4 Dispatched 10 days after admission; collected from center within 10320 days of enrolment  03  \u0081  Enhance 4 Set of 2 books sent end of September. Only for Fighters, Warriors & Achievers (not Crash Batches). Dispatched only if all EMIs are paid by 10th September.  \u0082  Batch-wise Book Count  Batch   Total Books   Essentials   Empower   Enhance Achievers   28 (Printed + eBooks) 8   12   4 (Printed + eBooks) Fighters & Warriors   24 (Printed + eBooks) 8   12   4 (eBooks only) OLET Batch   9 (Physical + eBooks) 4   4   4 Restart Batch   11 Physical   4   4   4 toprankers.com 1\n\nSubject-wise Booklet Breakdown  \u00ff  Achievers / Fighters & Warriors 4 Empower Set (12 Books)  Subject   No. of Booklets English   5 Logical Reasoning   5 Legal Reasoning   5 General Knowledge   1 Quantitative Techniques   4 Total (Empower)   20 subjects covered across 12 books  \u0001  OLET Batch 4 9 Books  English Language 4 2 books   General Knowledge 4 1 book   Logical Reasoning 4 2 books  Legal Reasoning 4 2 books   Quantitative Techniques 4 2 books  \u0001  Restart Batch 4 11 Books  English 4 2 books   Logical Reasoning 4 2 books   Legal Reasoning 4 2 books  General Knowledge 4 1 book   Quantitative Techniques 4 2 books  Plus 2 OLET books toprankers.com 2\n\nAdditional Resources & Test Series  \u0098  Additional Study Resources  ~  LegaLE Magazine   4 India's only yearly legal magazine. Released in 2 volumes (July & November). Covers all static + current legal topics for CLAT, AILET & OLETs. Most authentic material for Legal Reasoning revision.  m  CLAT Post   4 Monthly current affairs magazine with theory, 200+ questions & explanations. Covers all Current Affairs & Current Legal Knowledge topics for CLAT & OLETs.  \u009a  MIA (Most Important Article)  4 Daily current affairs sent to students via Telegram Batch Channels.  \u00f7  Test Series  \u0085  Full Length Mock Tests   4 Based on actual exam patterns (Easy3Moderate3Difficult). Covers complete syllabus of all sections. Helps identify weaknesses and prepare for every scenario.  t  Topic Tests   4 Available on the portal. Taken after completing each topic to evaluate mastery. No major topic left uncovered.  r  Sectional Tests   4 Available on the portal. Evaluates command over each section. Covers diverse question types for detailed section-wise practice. toprankers.com 3"
+  },
+  {
+    "id": "kb_1798234555502",
+    "type": "document",
+    "title": "The LE Courses of Toprankers Batches and Comparison",
+    "url": "",
+    "stage": "Starters",
+    "role": "All Roles",
+    "content": "The LE Courses of Toprankers — Batches and Comparison  We offer various programs to fit the student's needs and academic background. Choose from:  \u0082  Long-Term Programs (Platinum & Gold)  \u2694  Warriors  Designed for students re- attempting CLAT (droppers or graduates) who require a full year of intensive preparation.  Fighters  Ideal for 12th standard students aiming to prepare for CLAT alongside their board exams.  a  Achievers  A two-year program for highly motivated 11th standard students who want a head start on CLAT preparation.  m  Weekend Warriors/Fighters  Caters to students in 11th/12th or first year of college who have limited weekday availability and prefer weekend classes (yearlong program).  \u0011  Focused Support & Additional Resources  \u00ab  Restart Batch  Designed for CLAT re-takers who only need current affairs updates, study materials, and mock tests.  \u0085  Test Series & OLETs  OLETs: Preparation for other law entrance exams. Test Series (Premium Test, Standard test, CLAT Basic, AILET Basic): Standalone mock tests for various skill levels.  All our programs (except OLETs) are available in both online and offline formats. Our online programs offer Platinum and Gold tiers with varying features. All our Offline programs are based on Online Platinum Courses.  l  Brochure Links  Warriors Brochure:   cdn.toprankers.net.in/docs/warriors-batch-brochure02928b6288321.pdf  Fighters Brochure:   https://cdn.toprankers.net.in/docs/fighter-brochure-02928b3816b2f.pdf  Achiever Brochure:   https://cdn.toprankers.net.in/docs/achievers-batch-5--02928dc733276.pdf  Test-Series Brochure:   LE Test series new 10 mb.PDF toprankers.com 1\n\nr  Online Batch — Fighters & Warriors (1 Year)  Platinum vs Gold 4 Feature Comparison  Features   Platinum Batch (1 Year)   Gold Batch (1 Year)  Access to Lighthouse Mentorship Program (An advanced mentorship program where students receive personal guidance, clear study planning, and regular support to improve their performance.)  \u2705  YES   \u274c   NO Personal WhatsApp Group for Mentoring (Students and parents get a WhatsApp group with mentors to ask questions, get guidance, and stay updated on preparation progress)  \u2705  YES   \u274c   NO Regular One-on-One Mentoring Sessions (Online Live Sessions with a Dedicated Mentor for discussions around Academic roadblocks, growth plans, and strategies around preparations)  \u2705  YES   \u274c   NO Parents Teacher Meet   \u2705   YES   \u274c   NO Access to Advanced Lighthouse AI (Highly trained AI that curates your customized study plan according to your prep levels)  \u2705  YES   \u274c   NO Exam Covered: CLAT, AILET, SLAT, MH-CET, LNAT-UK, CULEE, CUET-LAW, PUCET, State Law Entrances  \u2705  YES   \u2705  YES Live Classes (interactive live classes 435 days a week)   \u2705  YES   \u2705  YES 100+ Full Length Mocks: (55+ CLAT & 45+ AILET & Other Law Entrances)   \u2705  YES   \u2705  YES 20 Books (Printed & ebooks) - Covering the Entire Syllabus   \u2705  YES   \u2705  YES Access to OLET Package (Live Classes + Mocks) worth Rs.39,999   \u2705  YES   \u2705  YES Sectional Tests (100+) & Topic Tests (100+), Students get these tests to practice each subject and chapter, helping them prepare fully in depth & track their progress.  \u2705  YES   \u2705  YES Detailed Mock Test Analysis (Get video explanations and step-by-step solutions for every mock test)  \u2705  YES   \u2705  YES The CLATPost (LE's Flagship Monthly Current Affairs eMagazine)   \u2705  YES   \u2705  YES LegaLE (E-Magazine covering all the Imp Legal Topics)   \u2705  YES   \u2705  YES Doubt Clearing Telegram Group (Ask your doubts in the Telegram group and get answers from experts)   \u2705  YES   \u2705  YES Performance Analysis Reports (Check your All India rank, subject, Section and topic performance, and identify strong and weak areas)  \u2705  YES   \u2705  YES Daily Current Affairs PDF (Daily PDF of most important current affairs to stay updated for exams)  \u2705  YES   \u2705  YES Access to Offline Mocks at 50+ LE Centers   \u2705  YES   \u2705  YES All India Open Mocks (AIOM)   \u2705  YES   \u2705  YES Access to Offline Marathons at 50+ LE Centers (Attend offline practice sessions at 50+ centers to improve speed, accuracy, and exam preparation)  \u2705  YES   \u274c   NO Access to Offline Bootcamp at LE centers   \u2705  YES   \u274c   NO GK Fiestas (Quiz & mock test on All Important GK and Current Affairs Topics)  \u2705  YES   \u2705  YES LE Chanakya: India's Biggest Live Mentoring Group   \u2705  YES   \u2705  YES TR Community (Life time access), Connect with mentors and students and get study help anytime.  \u2705  YES   \u2705  YES Access to bhAIya (Advanced AI-Powered 24X7 Doubts Clearing Bot)   \u2705  YES   \u2705  YES Validity Till 30th June 2027   \u2705  YES   \u2705  YES toprankers.com 2\n\nr  Achievers Batch — 2 Year Long Program  2 Year Long Platinum vs Gold — Feature Comparison  Features   2 Year Long Platinum Batch 2 Year Long Gold Batch  Access to Lighthouse Mentorship Program (An advanced mentorship program where students receive personal guidance, clear study planning, and regular support to improve their performance.)  \u2705  YES   \u274c   NO Personal WhatsApp Group for Mentoring (Students and parents get a WhatsApp group with mentors to ask questions, get guidance, and stay updated on preparation progress)  \u2705  YES   \u274c   NO Regular One-on-One Mentoring Sessions (Online Live Sessions with a Dedicated Mentor for discussions around Academic roadblocks, growth plans, and strategies around preparations)  \u2705  YES   \u274c   NO Parents Teacher Meet   \u2705  YES   \u274c   NO Access to Advanced Lighthouse AI (Highly trained AI that curates your customized study plan according to your prep levels)  \u2705  YES   \u274c   NO Exam Covered: CLAT, AILET, SLAT, MH-CET, LNAT-UK, CULEE, CUET-LAW, PUCET, State Law Entrances  \u2705  YES   \u2705  YES Number of Mocks Test: 150+ (100+ CLAT & 50+ AILET & OLET)   \u2705  YES   \u2705  YES 28 Books (Printed & ebooks) - Covering the Entire Syllabus   \u2705  YES   \u2705  YES Access to OLET Package (Live Classes + Mocks) worth Rs.39,999   \u2705  YES   \u2705  YES Sectional Tests (100+) & Topic Tests (100+), Students get these tests to practice each subject and chapter, helping them prepare fully in depth & track their progress.  \u2705  YES   \u2705  YES Detailed Mock Test Analysis (Get video explanations and step-by-step solutions for every mock test)  \u2705  YES   \u2705  YES The CLATPost (LE's Flagship Monthly Current Affairs eMagazine)   \u2705  YES   \u2705  YES LegaLE (E-Magazine covering all the Imp Legal Topics)   \u2705  YES   \u2705  YES Doubt Clearing Telegram Group (Ask your doubts in the Telegram group and get answers from experts)   \u2705  YES   \u2705  YES Performance Analysis Reports (Check your All India rank, subject, Section and topic performance, and identify strong and weak areas)  \u2705  YES   \u2705  YES Daily Current Affairs PDF (Daily PDF of most important current affairs to stay updated for exams)  \u2705  YES   \u2705  YES Access to Offline Mocks at 50+ LE Centers   \u2705  YES   \u2705  YES All India Open Mocks (AIOM)   \u2705  YES   \u2705  YES Access to Offline Marathons at 50+ LE Centers (Attend offline practice sessions at 50+ centers to improve speed, accuracy, and exam preparation)  \u2705  YES   \u274c   NO Access to Offline Bootcamp at LE centers   \u2705  YES   \u274c   NO GK Fiestas (Quiz & mock test on All Important GK and Current Affairs Topics)  \u2705  YES   \u2705  YES LE Chanakya: India's Biggest Live Mentoring Group   \u2705  YES   \u2705  YES TR Community (Life time access), Connect with mentors and students and get study help anytime.  \u2705  YES   \u2705  YES Access to bhAIya (Advanced AI-Powered 24X7 Doubts Clearing Bot)   \u2705  YES   \u2705  YES Validity Till 30th June 2028   \u2705  YES   \u2705  YES toprankers.com 3"
+  },
+  {
+    "id": "kb_1798234548426",
+    "type": "document",
+    "title": "Understanding CLAT Admission Cycle and Market Behaviour",
+    "url": "",
+    "stage": "Starters",
+    "role": "All Roles",
+    "content": "Understanding CLAT Admission Cycle & Market Behaviour  Use this to structure your efforts through the year.  t  Key Facts  m  CLAT happens once a year in December — Offline Mode. Students should start preparing as early as possible.  \u0011  Target Group — Students in Class 11, Class 12, and 12th Cleared (Droppers/Repeaters)  r  Admission Trends by Student Category  Category   \u00cc   Peak Months   r   Moderate Months   z   Lean Months Freshers (Class 12)   Apr, May, Jun, Jul, Aug, Mar (end) Sept, Jan, Feb   Oct, Nov, Dec Freshers (Class 11)   Apr, May, Jun, Jul, Aug, Mar Sept, Jan, Feb   Oct, Nov, Dec Droppers / Repeaters (12th Cleared) Apr, May, Jun, Jul, Aug, Feb, Mar Aug, Dec   Sept, Oct, Nov  Peak months are the best time to push admissions. Plan campaigns, demos, and batch launches around these windows. toprankers.com 1"
+  },
+  {
+    "id": "kb_1798234540133",
+    "type": "document",
+    "title": "Understanding CLAT UG and Its Market",
+    "url": "",
+    "stage": "Starters",
+    "role": "All Roles",
+    "content": "Understanding CLAT UG & Its Market  Common Law Admission Test 4 India's most prestigious law entrance exam  CLAT is conducted every year (usually December) by the Consortium of National Law Universities. Website:  consortiumofnlus.ac.in  t  Key Facts  \u00ae  Accepted by 24 NLUs + 60+ affiliated private colleges across India  \u0085  120 Questions | 2 Hours | Pen- Paper Based | Held 1st Sunday of December (234 PM)  '  Eligibility: 10+2 with 45% (General/OBC), 40% (SC/ST). No age limit. 12th appearing students can also apply.  \u00b6  Scoring: +1 per correct answer | -0.25 per wrong answer | Ties broken by Legal Aptitude marks  r  Exam Pattern 4 5 Sections (120 Questions Total)  Section   Weightage   Approx. Questions English Language   20%   22326 Current Affairs & GK   25%   28332 Legal Reasoning   25%   28332 Logical Reasoning   20%   22326 Quantitative Techniques   10%   10314 toprankers.com 1\n\nTop 10 NLUs & AILET  \u00ae  Top 10 National Law Universities (CLAT)  Rank   University 1   NLSIU, Bangalore 2   NALSAR, Hyderabad 3   WBNUJS, Kolkata 4   NLIU, Bhopal 5   NLU, Jodhpur 6   GNLU, Gandhinagar 7   RMNLU, Lucknow 8   MNLU, Mumbai 9   HNLU, Raipur 10   NLU, Odisha  \u00b6  AILET 4 All India Law Entrance Test  Conducted by NLU Delhi for BA.LLB (Hons.), LLM & PhD admissions. Website:   nationallawuniversitydelhi.in  Detail   Value Exam Date   Next Sunday after CLAT (December) Total Marks   150 Duration   120 Minutes Mode   Pen-Paper Based Questions   150 (1 mark each) Negative Marking   -0.25 per wrong answer Fee   \u00b9 3500 (PWD:   \u00b9 1500 | BPL/SC/ST: Free) Exam Cities   36 cities across India  s  AILET Sections  /  Section A: English Language 4 50 Questions (33.3%)  n  Section B: Current Affairs & GK 4 30 Questions (20%)  \u00ed  Section C: Logical Reasoning 4 70 Questions (46.7%) toprankers.com 2\n\nOther Law Entrance Tests (OLETs) 4 Part 1  Key private & state law entrance exams beyond CLAT  Exam   Conducting Body   Mode   Questi ons Durati on Negative Marking Fee   Key Colleges SLAT (Symbiosis Law Admission Test) Symbiosis International University CBT at exam center 60 Qs (12 each sectio n) 60 mins No   \u00b9 2250   SLS Pune, Noida, Hyderaba d, Nagpur NLAT (NMIMS Law Admission Test) NMIMS University   Online CBT 150 Qs (30 each sectio n) 120 mins No   \u00b9 2000   NMIMS Mumbai, Navi Mumbai, Bengaluru , Hyderaba d, Indore, Chandigar h MH-CET Law   State CET Cell, Maharashtra Compu ter- based 120 Qs   120 mins No   \u00b9 1000   GLC Mumbai, ILS Pune, Rizvi Law College, D.Y. Patil, Pravin Gandhi College CULEE (Christ University Law Entrance Test) Christ University   Online & Offline 120 Qs   90 mins -0.25   \u00b9 1700   Christ University 4 Bangalore , Pune, Delhi NCR  SLAT has 2 rounds in December. NLAT is held in July. MH-CET is once a year. CULEE has 2 rounds in April & May. toprankers.com 3\n\nCUET-LAW   NTA   CBT (Onlin e) Multip le sectio ns May3 June No   \u00b9 1000 3  \u00b9 4500 (categ ory- wise) Central & State Universit ies across India BVP-CET   Bharati Vidyapeeth, Pune CBT   100 Qs 120 mins No   \u00b9 1500   New Law College, BVP Pune ULSAT   UPES, Dehradun   Online   150 Qs 120 mins No   4   UPES Dehradu n AIL-LET   Army Institute of Law, Mohali CBT   200 Qs 120 mins No   \u00b9 3000   Army Institute of Law, Mohali JMI-CET   Jamia Millia Islamia, Delhi Online   150 Qs 90 mins -0.25   \u00b9 1000   Jamia Millia Islamia, Delhi AMUEE   Aligarh Muslim University Pen- Paper 100 Qs 90 mins -0.25   \u00b9 1000   AMU 4 UP, Kerala, West Bengal PUCET-Law   Panjab University, Chandigarh Pen- Paper 100 Qs 90 mins -0.25   \u00b9 2520 (Gen) /  \u00b9 1260 (SC/S T) UILS Chandig arh, Ludhian a, Hoshiar pur toprankers.com 4\n\nTop Law Colleges & Life at Law School  a  Top Private Law Colleges  Symbiosis Law School, Pune 4 SLAT  Jindal Law School, Sonepat 4 LSAT  Government Law School, Mumbai 4 MH-CET  ILS Law College, Pune 4 MH- CET  Christ University, Bengaluru 4 CULEE  Nirma University 4 N-LAT  UPES, Dehradun 4 ULSAT  \u00f9  Notable Alumni of Top Law Schools  Meneka Guruswamy 4 NLSIU Bangalore | Advocate, Supreme Court of India  Vikram Aditya 4 NALSAR | IAS Officer  Saumya Sharma 4 NLU Delhi | IAS Officer  Ramanuj Mukherjee 4 NUJS Kolkata | CEO, LawSikho  Harsh Gagrani 4 NLIU Bhopal | Founder, Toprankers  \u0082  Life at Law School  Theoretical Studies  Law Theory  Jurisprudence  Political Science & Policy  Research Methodology  Case Laws  Practical Studies  Moot Court  Parliamentary Debate  Article Writing  Alternate Dispute Resolution  Internships toprankers.com 5"
+  },
+  {
+    "id": "kb_1798234519624",
+    "type": "document",
+    "title": "Why CLAT with LegalEdge",
+    "url": "",
+    "stage": "Starters",
+    "role": "All Roles",
+    "content": "Why CLAT with LegalEdge  a  RESULTS \u2013 CLAT 2026  Outstanding results with 7 AIRs in the Top 10 (AIR 1, 2, 3, 7, 8, 9, 10)   \u2b50   , 13 AIRs in the Top 20, 31 AIRs in the Top 50, and 51 AIRs in the Top 100, along with 9 State Toppers   `   and 12 City Toppers   \u0080   \u2014the highest selections ever by any CLAT prep institute in India. And AIR 1, 2, and 3 together four times in the last 6 years.  Why Choose LegalEdge?  p  Proven Track Record  60,000+ Trained | 5,000+ NLU Selections | 13+ Years of CLAT Expertise  \u00f9  Expert Faculty  LE Educators with 7+ Years Avg. Experience, among the highest in the industry  \u008e  Comprehensive Study Material  28 Physical Books & E-Books for English, Legal, Logical, GK & Quant | Step-by-step Theory + 10,000+ Practice Questions + PYPs  \u0085  Testing Ecosystem  150+ Full-Length Mocks (CLAT + AILET + OLET) with Video & Written Explanations And 100+ Topic Tests | 100+ Sectional Tests  \u00b4  Mock Analysis  Live Expert Insights, Error Breakdown & Actionable Strategies to improve scores & exam confidence  \u00be  Offline Prep Advantage  Attempt Mocks, & All India Open Mocks at 50+ LegalEdge Centers Nationwide  \u001b  Lifetime TR Community Access  India's Largest Mentorship Network for Law Aspirants + Peer Discussions + Career Guidance  q  bhAIya \u2013 AI Bot  24\u00d77 Instant Doubt Resolution & Academic Support  r  Bi-Monthly Progress Reports  Detailed Scorecards on Performance, Attendance & Improvement Strategies shared in WhatsApp Groups  \u00f9  Access to Lighthouse Mentorship Program  Exclusive 1-1, WhatsApp Group with Lighthouse Buddy Access to, Advanced Lighthouse AI (Highly trained AI that curates your customized study plan according to your prep levels) toprankers.com 1\n\nMost Number of National Law School Selections  Most Number of National Law School Selections (by a HUUUGE margin) - Each year, 1250+ LEtians enter National Law Schools each year, that's 2 out of 3 students entering National Law Schools each year!  Hear it from the LEtians   \u00fc  CLAT 2026 Topper(AIR 1) - RLC  Advice With Erin 30s  CLAT 2026 Topper(AIR 1) -  https:// bit.ly/LegalEdgeAIR1  CLAT 2024 Topper https://bit.ly/CLAT2024To  ppers  CLAT 2023 Topper https://bit.ly/CLAT2023Toppers   CLAT 2022 Topper https://bit.ly/CLAT2022Toppers  LegalEdge: Your Path to Top Law Schools  Founded with a vision to help students achieve their National Law School dreams, LegalEdge is now the most trusted platform for CLAT, AILET, and other law entrance exams. As of 2024, we've guided 60,000+ students, with 1,000+ securing seats in top law schools in just the last year. toprankers.com 2\n\nWhy LegalEdge?  \u2705   Strongest Academics:  10,000+ pages of study material, maximum teaching hours, and personalized mentoring.  \u2705   Interactive Learning:  Expert educators from top NLUs make learning adaptive and engaging.  \u2705   Holistic Approach:  Bootcamps, GK Fiesta, PTMs, and more to support students and parents.  We don't just teach\u2014we inspire success.  But a question always strikes up \u2014 Choosing a CLAT Coaching for Your Child is Tough!  Because Most CLAT Prep Institutes  \u274c   Cancel More Classes than they take  \u274c   Overpromise & Underdeliver  \u274c   Focus ONLY on Toppers  How should you choose a CLAT Preparation Institute?  \u2705   Their Consistent Results   \u2705   Their Industry Experience   \u2705   Their Learning Pedagogy   \u2705   Their commitment to your Child's Holistic Growth  LE's Experience is UNMATCHED toprankers.com 3\n\nLE's Experience is UNMATCHED \u2014 Our Results  60,000+ CLAT Aspirants Trained  Faculty Team with 7+ years of Average Experience including Graduates from Top NLUs  Focus on nurturing your child's Academic Success and Mental well-being  Our Results are Unparalleled both in Quality & Quantity. These are by far the HIGHEST number of results from any CLAT PREPARATION INSTITUTE.  CLAT 2024 Highlights  45+  Selections in NLSIU  4  AIR in TOP 10 in CLAT 2024  30+  Selections in AILET 2024  20  AIR in TOP 50 in CLAT 2024  3K+  Highest Selections in TOP 5 NLU's  35  AIR in TOP 100 in CLAT 2024  250+  AIR in TOP 1000 in CLAT 2024  1K+  Selections in CLAT 2024  20+  Selections from Bhopal in CLAT 2024  Result Documents  Result Doc 2026:  https://cdn.toprankers.net.in/docs/clat-result-  2026-2k-ranks-2--02936ab8a02f4.pdf  Compiled:  https://cdn.toprankers.net.in/docs/le-result-  brochure-2025-02936ac50c9e0.pdf toprankers.com 4"
+  },
+  {
+    "id": "kb_1798234318158",
+    "type": "document",
+    "title": "The LE Courses of Toprankers Batches and Comparison",
+    "url": "",
+    "stage": "Starters",
+    "role": "All Roles",
+    "content": "The LE Courses of Toprankers — Batches and Comparison  We offer various programs to fit the student's needs and academic background. Choose from:  \u0082  Long-Term Programs (Platinum & Gold)  \u2694  Warriors  Designed for students re- attempting CLAT (droppers or graduates) who require a full year of intensive preparation.  Fighters  Ideal for 12th standard students aiming to prepare for CLAT alongside their board exams.  a  Achievers  A two-year program for highly motivated 11th standard students who want a head start on CLAT preparation.  m  Weekend Warriors/Fighters  Caters to students in 11th/12th or first year of college who have limited weekday availability and prefer weekend classes (yearlong program).  \u0011  Focused Support & Additional Resources  \u00ab  Restart Batch  Designed for CLAT re-takers who only need current affairs updates, study materials, and mock tests.  \u0085  Test Series & OLETs  OLETs: Preparation for other law entrance exams. Test Series (Premium Test, Standard test, CLAT Basic, AILET Basic): Standalone mock tests for various skill levels.  All our programs (except OLETs) are available in both online and offline formats. Our online programs offer Platinum and Gold tiers with varying features. All our Offline programs are based on Online Platinum Courses.  l  Brochure Links  Warriors Brochure:   cdn.toprankers.net.in/docs/warriors-batch-brochure02928b6288321.pdf  Fighters Brochure:   https://cdn.toprankers.net.in/docs/fighter-brochure-02928b3816b2f.pdf  Achiever Brochure:   https://cdn.toprankers.net.in/docs/achievers-batch-5--02928dc733276.pdf  Test-Series Brochure:   LE Test series new 10 mb.PDF toprankers.com 1\n\nr  Online Batch — Fighters & Warriors (1 Year)  Platinum vs Gold 4 Feature Comparison  Features   Platinum Batch (1 Year)   Gold Batch (1 Year)  Access to Lighthouse Mentorship Program (An advanced mentorship program where students receive personal guidance, clear study planning, and regular support to improve their performance.)  \u2705  YES   \u274c   NO Personal WhatsApp Group for Mentoring (Students and parents get a WhatsApp group with mentors to ask questions, get guidance, and stay updated on preparation progress)  \u2705  YES   \u274c   NO Regular One-on-One Mentoring Sessions (Online Live Sessions with a Dedicated Mentor for discussions around Academic roadblocks, growth plans, and strategies around preparations)  \u2705  YES   \u274c   NO Parents Teacher Meet   \u2705   YES   \u274c   NO Access to Advanced Lighthouse AI (Highly trained AI that curates your customized study plan according to your prep levels)  \u2705  YES   \u274c   NO Exam Covered: CLAT, AILET, SLAT, MH-CET, LNAT-UK, CULEE, CUET-LAW, PUCET, State Law Entrances  \u2705  YES   \u2705  YES Live Classes (interactive live classes 435 days a week)   \u2705  YES   \u2705  YES 100+ Full Length Mocks: (55+ CLAT & 45+ AILET & Other Law Entrances)   \u2705  YES   \u2705  YES 20 Books (Printed & ebooks) - Covering the Entire Syllabus   \u2705  YES   \u2705  YES Access to OLET Package (Live Classes + Mocks) worth Rs.39,999   \u2705  YES   \u2705  YES Sectional Tests (100+) & Topic Tests (100+), Students get these tests to practice each subject and chapter, helping them prepare fully in depth & track their progress.  \u2705  YES   \u2705  YES Detailed Mock Test Analysis (Get video explanations and step-by-step solutions for every mock test)  \u2705  YES   \u2705  YES The CLATPost (LE's Flagship Monthly Current Affairs eMagazine)   \u2705  YES   \u2705  YES LegaLE (E-Magazine covering all the Imp Legal Topics)   \u2705  YES   \u2705  YES Doubt Clearing Telegram Group (Ask your doubts in the Telegram group and get answers from experts)   \u2705  YES   \u2705  YES Performance Analysis Reports (Check your All India rank, subject, Section and topic performance, and identify strong and weak areas)  \u2705  YES   \u2705  YES Daily Current Affairs PDF (Daily PDF of most important current affairs to stay updated for exams)  \u2705  YES   \u2705  YES Access to Offline Mocks at 50+ LE Centers   \u2705  YES   \u2705  YES All India Open Mocks (AIOM)   \u2705  YES   \u2705  YES Access to Offline Marathons at 50+ LE Centers (Attend offline practice sessions at 50+ centers to improve speed, accuracy, and exam preparation)  \u2705  YES   \u274c   NO Access to Offline Bootcamp at LE centers   \u2705  YES   \u274c   NO GK Fiestas (Quiz & mock test on All Important GK and Current Affairs Topics)  \u2705  YES   \u2705  YES LE Chanakya: India's Biggest Live Mentoring Group   \u2705  YES   \u2705  YES TR Community (Life time access), Connect with mentors and students and get study help anytime.  \u2705  YES   \u2705  YES Access to bhAIya (Advanced AI-Powered 24X7 Doubts Clearing Bot)   \u2705  YES   \u2705  YES Validity Till 30th June 2027   \u2705  YES   \u2705  YES toprankers.com 2\n\nr  Achievers Batch — 2 Year Long Program  2 Year Long Platinum vs Gold — Feature Comparison  Features   2 Year Long Platinum Batch 2 Year Long Gold Batch  Access to Lighthouse Mentorship Program (An advanced mentorship program where students receive personal guidance, clear study planning, and regular support to improve their performance.)  \u2705  YES   \u274c   NO Personal WhatsApp Group for Mentoring (Students and parents get a WhatsApp group with mentors to ask questions, get guidance, and stay updated on preparation progress)  \u2705  YES   \u274c   NO Regular One-on-One Mentoring Sessions (Online Live Sessions with a Dedicated Mentor for discussions around Academic roadblocks, growth plans, and strategies around preparations)  \u2705  YES   \u274c   NO Parents Teacher Meet   \u2705  YES   \u274c   NO Access to Advanced Lighthouse AI (Highly trained AI that curates your customized study plan according to your prep levels)  \u2705  YES   \u274c   NO Exam Covered: CLAT, AILET, SLAT, MH-CET, LNAT-UK, CULEE, CUET-LAW, PUCET, State Law Entrances  \u2705  YES   \u2705  YES Number of Mocks Test: 150+ (100+ CLAT & 50+ AILET & OLET)   \u2705  YES   \u2705  YES 28 Books (Printed & ebooks) - Covering the Entire Syllabus   \u2705  YES   \u2705  YES Access to OLET Package (Live Classes + Mocks) worth Rs.39,999   \u2705  YES   \u2705  YES Sectional Tests (100+) & Topic Tests (100+), Students get these tests to practice each subject and chapter, helping them prepare fully in depth & track their progress.  \u2705  YES   \u2705  YES Detailed Mock Test Analysis (Get video explanations and step-by-step solutions for every mock test)  \u2705  YES   \u2705  YES The CLATPost (LE's Flagship Monthly Current Affairs eMagazine)   \u2705  YES   \u2705  YES LegaLE (E-Magazine covering all the Imp Legal Topics)   \u2705  YES   \u2705  YES Doubt Clearing Telegram Group (Ask your doubts in the Telegram group and get answers from experts)   \u2705  YES   \u2705  YES Performance Analysis Reports (Check your All India rank, subject, Section and topic performance, and identify strong and weak areas)  \u2705  YES   \u2705  YES Daily Current Affairs PDF (Daily PDF of most important current affairs to stay updated for exams)  \u2705  YES   \u2705  YES Access to Offline Mocks at 50+ LE Centers   \u2705  YES   \u2705  YES All India Open Mocks (AIOM)   \u2705  YES   \u2705  YES Access to Offline Marathons at 50+ LE Centers (Attend offline practice sessions at 50+ centers to improve speed, accuracy, and exam preparation)  \u2705  YES   \u274c   NO Access to Offline Bootcamp at LE centers   \u2705  YES   \u274c   NO GK Fiestas (Quiz & mock test on All Important GK and Current Affairs Topics)  \u2705  YES   \u2705  YES LE Chanakya: India's Biggest Live Mentoring Group   \u2705  YES   \u2705  YES TR Community (Life time access), Connect with mentors and students and get study help anytime.  \u2705  YES   \u2705  YES Access to bhAIya (Advanced AI-Powered 24X7 Doubts Clearing Bot)   \u2705  YES   \u2705  YES Validity Till 30th June 2028   \u2705  YES   \u2705  YES toprankers.com 3"
+  },
+  {
+    "id": "kb_1798234291664",
+    "type": "document",
+    "title": "Understanding CLAT Admission Cycle and Market Behaviour",
+    "url": "",
+    "stage": "Main Course",
+    "role": "All Roles",
+    "content": "Understanding CLAT Admission Cycle & Market Behaviour  Use this to structure your efforts through the year.  t  Key Facts  m  CLAT happens once a year in December — Offline Mode. Students should start preparing as early as possible.  \u0011  Target Group — Students in Class 11, Class 12, and 12th Cleared (Droppers/Repeaters)  r  Admission Trends by Student Category  Category   \u00cc   Peak Months   r   Moderate Months   z   Lean Months Freshers (Class 12)   Apr, May, Jun, Jul, Aug, Mar (end) Sept, Jan, Feb   Oct, Nov, Dec Freshers (Class 11)   Apr, May, Jun, Jul, Aug, Mar Sept, Jan, Feb   Oct, Nov, Dec Droppers / Repeaters (12th Cleared) Apr, May, Jun, Jul, Aug, Feb, Mar Aug, Dec   Sept, Oct, Nov  Peak months are the best time to push admissions. Plan campaigns, demos, and batch launches around these windows. toprankers.com 1"
+  },
+  {
+    "id": "kb_1798234121857",
+    "type": "document",
+    "title": "Meaning-of-Lead-Stages",
+    "url": "",
+    "stage": "Starters",
+    "role": "All Roles",
+    "content": "Meaning of Lead Stages  Each enquiry on Leadsquared is assigned a particular stage, either manually by the counsellor or through automation. These lead stages help us in identifying the importance of the enquiry in terms of the possibility of enrolment. Mentioned below are the meanings of each of these lead stages.  Lead Stages   Days   Lead Definition   Stage Type   Stage Updation  Prospect   1-7 days   When a new lead gets created, the default stage assigned to it will be Prospect. It will stay in this stage for 7 days.  Workable   System  Valid But Not Interested (VBNI)  Leads which are valid but are NOT INTERESTED   Workable   Manual  Prospect Cold   Post 7 Days  Post 168 Hours (7 days) from the date/time of creation, the leads from Prospect will be shifted here if the lead stage is not updated by the academic counsellor. This will be done by automation.  Workable   System  In Discussion Hot (IDH)  0-30 Days  After the Intro/Follow/New Walk-In/Repeat Walk-In/Call Not Received activity, if the lead is relevant & seems to be interested in buying the course, the academic counsellor needs to update it to this particular lead stage. In Call Not Received activity, LS should remain same irrespective of stage.  Workable   Manual  In Discussion Warm (IDW)  This lead stage is to be used for leads whose Interest levels fall between INTERESTED and NOT INTERESTED.  Workable   Manual  Future Prospect   These are leads that are looking for our products but will be interested in our product in next academic year or post 365 days.   NOTE - Sales Requirement should be updated.  Potential   Manual  Re-assigned   Leads whose lead stage is No Response/ Ghosted/ Invalid/ Revisit/ and they perform an activity on website or register on a landing page then the lead stage gets updated to Re-assigned  Workable   System  Admission in Different Coaching  Relevant lead but taken admission in Different Coaching.  NOTE - Sales Requirement should be updated.  Non-Workable   Manual  Invalid   These leads are   NOT RELEVANT , they have NO IDEA about the course which we offer.  Non-Workable   Manual toprankers.com 1\n\nMeaning of Lead Stages (continued)  Lead Stages   Days   Lead Definition   Stage Type   Stage Updation  No Response   Call activity was done   5 times   but still the lead did not answer the call.  Non-Workable   Manual  Relevant But Not Answering  Leads that are in Indiscussion Hot & Warm/Negotiation Hot/Revist/Future Prospect and are not picking up, they go to Relevant But Not Answering. Academic counsellor will update it as No Response, but System will update it to Relevant But Not Answering.  Non-Workable   System  Paid Customer Silver  Leads who purchased any Silver Product.   Workable   System  Paid Customer Bronze  Leads who purchased any Bronze Product.   Workable   System  Customer   Leads who purchased any Gold Product.   Potential   System  Old Customer   Leads who purchased any Product from us but now the product validity is expired.  Potential   System  AIQL   When AI calling understands the requirement, and lead is valid but buy intent is little less.  Workable   System  H-AIQL   When AI calling understands the requirement, and lead is valid but buy intent is high.  Workable   System  Upgrade   If a Lead has already purchased a Gold Product & then purchased another Gold Product.  Workable   System  Duplicate   An Alternate lead is already present in the system.   NOTE - Original Lead details should be mentioned in the Activity.  Non-Workable   Manual  Active Funnel:   Any lead which is in the stage - Prospect, IDH, IDW is your active funnel. toprankers.com 2"
+  },
+  {
+    "id": "kb_1798234033844",
+    "type": "document",
+    "title": "All About CLAT and OLET",
+    "url": "",
+    "stage": "Starters",
+    "role": "All Roles",
+    "content": "Understanding CLAT: Admission Cycle, Market Behaviour & Exam Landscape  1. CLAT Overview  The Common Law Admission Test (CLAT) is conducted every year, usually in December, by the Consortium of National Law Universities (website: consortiumofnlus.ac.in). It is India's most prestigious law entrance exam, accepted by 24 National Law Universities and more than 60 affiliated private colleges across the co  Key Fact   Detail  Exam Frequency & Mode   Once a year, in December — Offline (Pen-Paper Based) mode  Timing   Held on the 1st Sunday of December, 2:00 PM – 4:00 PM  Target Group   Class 11, Class 12, and 12th Passed (Droppers / Repeaters)  Total Questions & Duration   120 Questions | 2 Hours  Eligibility   10+2 with 45% (General/OBC) or 40% (SC/ST). No age limit. 12th-appearing students may also apply  Scoring   +1 for correct answer | -0.25 for wrong answer | Ties broken by Legal Aptitude (Legal Reasoning) marks  1.1 CLAT Exam Pattern — 5 Sections (120 Questions Total)  Section   Weightage   Approx. Questions  English Language   20%   22–26  Current Affairs & GK   28–32  Legal Reasoning   25%   28–32  Logical Reasoning   20%   22–26  Quantitative Techniques   10%   10–14  Section-wise Weightage — Visual Breakdown  English Language   20%  Current Affairs & GK   25%  Legal Reasoning   25%  Logical Reasoning   20%  Quantitative Techniques   10%  2. Admission Cycle & Market Behaviour  Use this section to structure recruitment and outreach efforts through the year. Peak months are the best time to push admissions — plan campaigns, demos, and batch launches around these windows.  Category   Peak Months   Moderate Months   Lean Months  Freshers (Class 12)   Apr, May, Jun, Jul, Aug, Mar (end)   Sept, Jan, Feb   Oct, Nov, Dec  Freshers (Class 11)   Apr, May, Jun, Jul, Aug, Mar   Sept, Jan, Feb   Oct, Nov, Dec  Droppers / Repeaters (12th Cleared)   Apr, May, Jun, Jul, Aug, Feb, Mar   Aug, Dec   Sept, Oct, Nov  3. AILET — All India Law Entrance Test  AILET is conducted by NLU Delhi for BA.LLB (Hons.), LLM & PhD admissions (website: nationallawuniversitydelhi.in). It is held on the Sunday immediately following CLAT, each December.  Detail   Value  Exam Date   Next Sunday after CLAT (December)  Total Marks   150  Duration   120 Minutes  Mode   Pen-Paper Based  Questions   150 (1 mark each)  Negative Marking   -0.25 per wrong answer  Fee   \u20b93500 (PWD: \u20b91500 | BPL/SC/ST: Free)  Exam Cities   36 cities across India  3.1 AILET Sections  Section   Questions   Weightage  Section A: English Language   50   33.30%  Section B: Current Affairs & GK   30   20%  Section C: Logical Reasoning   70   46.70%  AILET Section Weightage — Visual Breakdown  English Language   33.30%  Current Affairs & GK   20%  Logical Reasoning   46.70%  4. Other Law Entrance Tests (OLETs)  Key private and state law entrance exams beyond CLAT and AILET, consolidated below.  Exam   Conducting Body   Mode   Questions   Duration   Neg. Marking Fee  SLAT (Symbiosis)   Symbiosis International University   CBT at exam center   60 (12/section)   60 min   No   \u20b92250  NLAT (NMIMS)   NMIMS University   Online CBT   150 (30/section)   120 min   No   \u20b92000  MH-CET Law   State CET Cell, Maharashtra   Computer-based   120 120 min   No   \u20b91000  CULEE (Christ Univ.)   Christ University   Online & Offline   120 90 min   -0.25   \u20b91700  CUET-LAW   NTA   CBT (Online)   Multiple sections   May–June   No   \u20b91000–\u20b94500 (category-wise)  BVP-CET   Bharati Vidyapeeth, Pune   CBT   100 120 min   No   \u20b91500  Note: Peak months are the strongest windows to push admissions. Plan campaigns, demos, and batch launches around these periods for maximum conversion.\n\nULSAT   UPES, Dehradun   Online   150   120 min   No   —  AIL-LET   Army Institute of Law, Mohali   CBT   200   120 min   No   \u20b93000  JMI-CET   Jamia Millia Islamia, Delhi   Online   150   90 min   -0.25   \u20b91000  AMUEE   Aligarh Muslim University   Pen-Paper   100   90 min   -0.25   \u20b91000  PUCET-Law   Panjab University, Chandigarh   Pen-Paper   100   90 min   -0.25   \u20b92520 (Gen) / \u20b91260 (SC/ST)  4.1 Key Colleges Accepting OLETs  Exam   Key Colleges  SLAT   SLS Pune, Noida, Hyderabad, Nagpur  NLAT   NMIMS Mumbai, Navi Mumbai, Bengaluru, Hyderabad, Indore, Chandigarh  MH-CET Law   GLC Mumbai, ILS Pune, Rizvi Law College, D.Y. Patil, Pravin Gandhi College  CULEE   Christ University — Bangalore, Pune, Delhi NCR  4.2 OLET Scheduling Notes  Exam   Scheduling Pattern  SLAT   2 rounds held in December  NLAT   Held from April-June  MH-CET   Held once a year- in April or May  CULEE   2 rounds held in April & May  5. Top Law Colleges  5.1 Top 10 National Law Universities (CLAT)  Rank   University  NLSIU, Bangalore  NALSAR, Hyderabad  WBNUJS, Kolkata  NLIU, Bhopal  NLU, Jodhpur  GNLU, Gandhinagar  RMNLU, Lucknow  MNLU, Mumbai  HNLU, Raipur  NLU, Odisha  5.2 Top Private Law Colleges & Their Entrance Exams  College   Entrance Exam  Symbiosis Law School, Pune   SLAT  Jindal Law School, Sonepat   LSAT  Government Law School, Mumbai   MH-CET  ILS Law College, Pune   MH-CET  Christ University, Bengaluru   CULEE  Nirma University   N-LAT  UPES, Dehradun   ULSAT  6. Notable Alumni & Life at Law School  6.1 Notable Alumni of Top Law Schools  Name   Law School   Current Role  Meneka Guruswamy   NLSIU Bangalore   Advocate, Supreme Court of India  Vikram Aditya   NALSAR   IAS Officer  Saumya Sharma   NLU Delhi   IAS Officer  Ramanuj Mukherjee   NUJS Kolkata   CEO, LawSikho  Harsh Gagrani   NLIU Bhopal   Founder, Toprankers  6.2 Life at Law School  Theoretical Studies   Practical Studies  Law Theory   Moot Court Jurisprudence   Parliamentary Debate Political Science & Policy   Article Writing Research Methodology   Alternate Dispute Resolution Case Laws   Internships"
+  }
+];
 
     // Load persisted state from localStorage safely
     function loadState(key, fallback) {
@@ -876,7 +941,7 @@
       chatHistory: [
         {
           role: 'assistant',
-          text: 'Welcome aboard to Toprankers Varsity AI! Ask me anything about your Day 1–7 onboarding, DILO/WILO/MILO, LeadSquared (LSQ) hygiene, or any SOP your trainer has added to the Knowledge Brain.'
+          text: 'Welcome aboard to Toprankers Varsity AI! Ask me anything about your Day 1–7 onboarding, CLAT/OLET exams, Achievers Batch, Lead Stages, or any SOP your trainer has added to the Knowledge Brain.'
         }
       ],
       theme: loadState('theme', 'light')
@@ -1442,6 +1507,76 @@
       reader.readAsText(file);
     }
 
+    // Helper to extract text from a single File object (PDF or plain text)
+    function extractTextFromFile(file) {
+      return new Promise((resolve) => {
+        const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+        if (isPdf) {
+          if (!window.pdfjsLib) return resolve('');
+          const reader = new FileReader();
+          reader.onload = async (e) => {
+            try {
+              const typedArray = new Uint8Array(e.target.result);
+              const pdf = await pdfjsLib.getDocument({ data: typedArray }).promise;
+              let fullText = '';
+              const maxPages = Math.min(pdf.numPages, 30);
+              for (let pageNum = 1; pageNum <= maxPages; pageNum++) {
+                const page = await pdf.getPage(pageNum);
+                const content = await page.getTextContent();
+                fullText += content.items.map(item => item.str).join(' ') + '\n\n';
+              }
+              resolve(fullText.trim().slice(0, 12000));
+            } catch (err) {
+              resolve('');
+            }
+          };
+          reader.onerror = () => resolve('');
+          reader.readAsArrayBuffer(file);
+        } else {
+          const reader = new FileReader();
+          reader.onload = (e) => resolve(String(e.target.result || '').trim().slice(0, 12000));
+          reader.onerror = () => resolve('');
+          reader.readAsText(file);
+        }
+      });
+    }
+
+    // Bulk import all supported files from a selected folder using the currently chosen Stage & Role
+    async function handleFolderUpload(event) {
+      const files = Array.from(event.target.files || []).filter(f => /\.(pdf|txt|md|csv)$/i.test(f.name));
+      if (!files.length) {
+        showToast('No supported files (.pdf, .txt, .md, .csv) found in that folder.', 'error');
+        event.target.value = '';
+        return;
+      }
+
+      const stage = document.getElementById('kb-stage').value;
+      const role = document.getElementById('kb-role').value;
+      showToast(`Importing ${files.length} file(s) into ${stage} • ${role}...`, 'info');
+
+      let added = 0;
+      for (const file of files) {
+        const text = await extractTextFromFile(file);
+        if (!text) continue;
+        const title = file.name.replace(/\.(pdf|txt|md|csv)$/i, '');
+        state.knowledgeBase.unshift({
+          id: 'kb_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          type: 'document',
+          title,
+          url: '',
+          stage,
+          role,
+          content: text
+        });
+        added++;
+      }
+
+      saveState('kb', state.knowledgeBase);
+      renderKnowledgeBase();
+      event.target.value = '';
+      showToast(added > 0 ? `Imported ${added} file(s) into ${stage} • ${role}!` : 'Could not extract text from those files.', added > 0 ? 'success' : 'error');
+    }
+
     function exportKnowledgeForGithub() {
       const code = `const DEFAULT_KNOWLEDGE_BASE = ${JSON.stringify(state.knowledgeBase, null, 2)};`;
       const ta = document.createElement('textarea');
@@ -1576,6 +1711,11 @@
       const box = document.getElementById('chat-messages');
       box.innerHTML = state.chatHistory.map(msg => {
         const isUser = msg.role === 'user';
+        const optionsHtml = Array.isArray(msg.options) && msg.options.length
+          ? `<div class="flex flex-wrap gap-2 mt-3">${msg.options.map(opt =>
+              `<button type="button" onclick="askFromSpecificEntry('${opt.entryId}', '${escapeHtml(opt.query).replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl bg-brand-light dark:bg-[#FF5A3D]/20 text-brand dark:text-[#FF7D66] text-xs font-bold hover:bg-brand hover:text-white transition-colors">${escapeHtml(opt.label)}</button>`
+            ).join('')}</div>`
+          : '';
         return `
           <div class="flex ${isUser ? 'justify-end' : 'justify-start'}">
             <div class="max-w-[85%] sm:max-w-[75%] rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-sm ${
@@ -1585,13 +1725,39 @@
             }">
               ${msg.isLoading
                 ? `<div class="flex items-center gap-1.5 py-1"><span class="w-2 h-2 rounded-full bg-slate-400 typing-dot"></span><span class="w-2 h-2 rounded-full bg-slate-400 typing-dot"></span><span class="w-2 h-2 rounded-full bg-slate-400 typing-dot"></span></div>`
-                : formatSimpleMarkdown(escapeHtml(msg.text))
+                : formatSimpleMarkdown(escapeHtml(msg.text)) + optionsHtml
               }
             </div>
           </div>
         `;
       }).join('');
       box.scrollTop = box.scrollHeight;
+    }
+
+    function askFromSpecificEntry(entryId, originalQuery) {
+      const entry = state.knowledgeBase.find(e => e.id === entryId);
+      if (!entry) return;
+      const excerpt = extractRelevantExcerpt(entry, originalQuery);
+      state.chatHistory.push({ role: 'user', text: `From "${entry.title}"` });
+      state.chatHistory.push({
+        role: 'assistant',
+        text: `**${entry.title}** (${entry.stage} • ${entry.role}):\n${excerpt}`
+      });
+      renderChat();
+    }
+
+    function getGreetingReply(query) {
+      const q = query.trim().toLowerCase().replace(/[!.,?]+$/g, '');
+      if (/^(hi|hello|hey|hii|hlo|namaste|good morning|good afternoon|good evening)\b/.test(q) && q.split(/\s+/).length <= 4) {
+        return `Hi! Welcome to **toprankers. Varsity AI** 👋 I'm here to help you with your **${state.role}** onboarding. Ask me anything about your Day 1–7 training, courses, batches, LSQ hygiene, or SOPs!`;
+      }
+      if (/^(who are you|what are you|what can you do)\b/.test(q)) {
+        return `I am **toprankers. Varsity AI**, your onboarding assistant! I answer strictly from the **${state.knowledgeBase.length}** documents and SOPs uploaded by your trainer for your role (**${state.role}**).`;
+      }
+      if (/^(thanks|thank you|thx|ok|okay|got it|great|bye|goodbye)\b/.test(q) && q.split(/\s+/).length <= 4) {
+        return `You're welcome! Let me know anytime you have another question about your onboarding. Happy learning! 🚀`;
+      }
+      return null;
     }
 
     function clearChat() {
@@ -1622,6 +1788,15 @@
     async function askAI(userQuery) {
       const sendBtn = document.getElementById('chat-send-btn');
       state.chatHistory.push({ role: 'user', text: userQuery });
+
+      // Handle simple greetings warmly right away
+      const greeting = getGreetingReply(userQuery);
+      if (greeting) {
+        state.chatHistory.push({ role: 'assistant', text: greeting });
+        renderChat();
+        return;
+      }
+
       state.chatHistory.push({ role: 'assistant', text: '', isLoading: true });
       renderChat();
       sendBtn.disabled = true;
@@ -1633,7 +1808,8 @@
 
       const systemPrompt = `You are "toprankers. Varsity AI", a helpful onboarding assistant for new joiners at Toprankers.
 The current user's role is: ${state.role}.
-STRICT RULE: Answer ONLY using the Knowledge Brain entries provided below. Always cite the exact source title (and include the video/reference link if one exists).
+STRICT RULE: For normal greetings ("hi", "hello", "thanks"), respond warmly. For all work/training questions, answer ONLY using the Knowledge Brain entries provided below. Always cite the exact source title (and include the video/reference link if one exists).
+If multiple files mention the topic, briefly clarify which file you are answering from.
 If the answer is NOT present in the Knowledge Brain entries below, politely say: "I don't have that information in the current Knowledge Brain yet. Please check with your trainer or reporting manager."
 
 --- KNOWLEDGE BRAIN ---
@@ -1648,7 +1824,7 @@ ${kbContext}
         systemInstruction: { parts: [{ text: systemPrompt }] }
       };
 
-      let replyText = '';
+      let replyObj = null;
       try {
         const res = await fetchWithBackoff(apiUrl, {
           method: 'POST',
@@ -1656,14 +1832,78 @@ ${kbContext}
           body: JSON.stringify(payload)
         });
         const data = await res.json();
-        replyText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        if (text) replyObj = { role: 'assistant', text };
       } catch (err) {
-        replyText = '';
+        replyObj = null;
       }
 
       // Remove loading bubble
       state.chatHistory.pop();
-    // Smarter keyword fallback if API key/runtime is unavailable offline
+      if (!replyObj) {
+        const fallback = localFallbackAnswer(userQuery);
+        replyObj = typeof fallback === 'string'
+          ? { role: 'assistant', text: fallback }
+          : { role: 'assistant', text: fallback.text, options: fallback.options };
+      }
+      state.chatHistory.push(replyObj);
+      renderChat();
+      sendBtn.disabled = false;
+    }
+
+    async function fetchWithBackoff(url, options, retries = 2) {
+      for (let i = 0; i <= retries; i++) {
+        try {
+          const res = await fetch(url, options);
+          if (res.ok) return res;
+        } catch (err) {
+          if (i === retries) throw err;
+        }
+        await new Promise(r => setTimeout(r, 400 * (i + 1)));
+      }
+      throw new Error('Request failed');
+    }
+
+    // Helper: extract only the top matching sentences/chunks from an entry
+    function extractRelevantExcerpt(entry, query) {
+      const stopWords = new Set([
+        'what', 'who', 'are', 'you', 'the', 'and', 'for', 'how', 'can', 'does',
+        'with', 'from', 'that', 'this', 'have', 'has', 'about', 'tell', 'give',
+        'please', 'explain', 'where', 'when', 'why', 'which', 'your', 'our', 'will'
+      ]);
+      const keywords = query.toLowerCase().split(/\W+/).filter(w => w.length > 2 && !stopWords.has(w));
+      const rawText = String(entry.content || '').replace(/\s+/g, ' ').trim();
+      const chunks = rawText
+        .split(/(?<=[.?!])\s+|(?=\b\d+\.\d*\s+[A-Z])/)
+        .map(s => s.trim())
+        .filter(s => s.length > 15);
+
+      if (rawText.length <= 350 || chunks.length <= 2) return rawText;
+
+      const phrase = keywords.join(' ');
+      const scoredChunks = chunks.map((chunk, idx) => {
+        let cScore = 0;
+        const cLow = chunk.toLowerCase();
+        if (phrase.length > 3 && cLow.includes(phrase)) cScore += 6;
+        for (const kw of keywords) {
+          const wordRegex = new RegExp(`\\b${kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i');
+          if (wordRegex.test(chunk)) cScore += 2;
+        }
+        return { chunk, idx, cScore };
+      });
+
+      const matching = scoredChunks
+        .filter(c => c.cScore > 0)
+        .sort((a, b) => b.cScore - a.cScore)
+        .slice(0, 3)
+        .sort((a, b) => a.idx - b.idx);
+
+      return matching.length > 0
+        ? matching.map(m => m.chunk).join(' ')
+        : chunks.slice(0, 2).join(' ');
+    }
+
+    // Smarter keyword fallback with exact-phrase priority & multi-file clarification
     function localFallbackAnswer(query) {
       const stopWords = new Set([
         'what', 'who', 'are', 'you', 'the', 'and', 'for', 'how', 'can', 'does',
@@ -1676,32 +1916,57 @@ ${kbContext}
         .filter(w => w.length > 2 && !stopWords.has(w));
 
       if (!keywords.length) {
-        return "I don't have that information in the current Knowledge Brain yet. Please ask about a specific onboarding topic (e.g., CLAT, LSQ hygiene, DILO/WILO/MILO, or Day 1–7 schedule).";
+        return "I don't have that information in the current Knowledge Brain yet. Please ask about a specific onboarding topic (e.g., CLAT, Achievers Batch, Lead Stages, or Day 1–7 schedule).";
       }
 
-      let best = null;
-      let bestScore = 0;
+      const exactPhrase = keywords.join(' ');
+      const scored = [];
+
       for (const entry of state.knowledgeBase) {
-        const hay = `${entry.title} ${entry.stage} ${entry.role} ${entry.content}`.toLowerCase();
         const titleLower = entry.title.toLowerCase();
+        const contentLower = String(entry.content || '').toLowerCase();
+        const hay = `${titleLower} ${entry.stage.toLowerCase()} ${entry.role.toLowerCase()} ${contentLower}`;
         let score = 0;
+
+        // Strong boost if the exact multi-word phrase appears (e.g., "achievers batch")
+        if (keywords.length >= 2 && exactPhrase.length > 3) {
+          if (titleLower.includes(exactPhrase)) score += 10;
+          else if (contentLower.includes(exactPhrase)) score += 6;
+        }
+
         for (const kw of keywords) {
           const wordRegex = new RegExp(`\\b${kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i');
-          if (wordRegex.test(titleLower)) {
-            score += 3;
-          } else if (wordRegex.test(hay)) {
-            score += 1;
-          }
+          if (wordRegex.test(titleLower)) score += 3;
+          else if (wordRegex.test(hay)) score += 1;
         }
-        if (score > bestScore) {
-          bestScore = score;
-          best = entry;
+
+        if (score >= 1) {
+          scored.push({ entry, score });
         }
       }
-      if (best && bestScore >= 1) {
-        return `**${best.title}** (${best.stage} • ${best.role}):\n${best.content}`;
+
+      if (!scored.length) {
+        return "I don't have that information in the current Knowledge Brain yet. Please check with your trainer or reporting manager.";
       }
-      return "I don't have that information in the current Knowledge Brain yet. Please check with your trainer or reporting manager.";
+
+      scored.sort((a, b) => b.score - a.score);
+      const top = scored[0];
+      const closeMatches = scored.filter(s => s.score >= top.score - 2).slice(0, 4);
+
+      // If multiple files closely match, ask the user to clarify with clickable buttons
+      if (closeMatches.length > 1) {
+        return {
+          text: `I found information about **"${escapeHtml(query)}"** in **${closeMatches.length}** different files. Which one would you like me to answer from?`,
+          options: closeMatches.map(m => ({
+            entryId: m.entry.id,
+            label: m.entry.title,
+            query
+          }))
+        };
+      }
+
+      const excerpt = extractRelevantExcerpt(top.entry, query);
+      return `**${top.entry.title}** (${top.entry.stage} • ${top.entry.role}):\n${excerpt}`;
     }
 
     // =========================================================================
