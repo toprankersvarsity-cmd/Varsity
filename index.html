@@ -850,6 +850,19 @@
       try { localStorage.setItem('tr_varsity_' + key, JSON.stringify(val)); } catch (e) {}
     }
 
+    // Automatically detects when DEFAULT_KNOWLEDGE_BASE is updated in index.html on GitHub
+    function loadKnowledgeBase() {
+      const currentHash = String(JSON.stringify(DEFAULT_KNOWLEDGE_BASE).length) + ':' +
+        DEFAULT_KNOWLEDGE_BASE.map(item => item.id + item.title).join('|');
+      const savedHash = loadState('kb_hash', null);
+      if (savedHash !== currentHash) {
+        saveState('kb_hash', currentHash);
+        saveState('kb', DEFAULT_KNOWLEDGE_BASE);
+        return DEFAULT_KNOWLEDGE_BASE;
+      }
+      return loadState('kb', DEFAULT_KNOWLEDGE_BASE);
+    }
+
     let state = {
       view: 'dashboard',
       role: loadState('role', 'Academic Counselor'),
@@ -859,7 +872,7 @@
       completedModules: loadState('completedModules', []),
       submissions: loadState('submissions', {}),
       quizHistory: loadState('quizHistory', []),
-      knowledgeBase: loadState('kb', DEFAULT_KNOWLEDGE_BASE),
+      knowledgeBase: loadKnowledgeBase(),
       chatHistory: [
         {
           role: 'assistant',
@@ -1650,36 +1663,36 @@ ${kbContext}
 
       // Remove loading bubble
       state.chatHistory.pop();
-
-      if (!replyText) {
-        replyText = localFallbackAnswer(userQuery);
-      }
-
-      state.chatHistory.push({ role: 'assistant', text: replyText });
-      renderChat();
-      sendBtn.disabled = false;
-    }
-
-    async function fetchWithBackoff(url, options, retries = 3, delay = 800) {
-      for (let i = 0; i < retries; i++) {
-        const response = await fetch(url, options);
-        if (response.ok) return response;
-        if (i < retries - 1) {
-          await new Promise(r => setTimeout(r, delay * Math.pow(2, i)));
-        }
-      }
-      throw new Error('Request failed');
-    }
-
-    // Simple keyword fallback if API key/runtime is unavailable offline
+    // Smarter keyword fallback if API key/runtime is unavailable offline
     function localFallbackAnswer(query) {
+      const stopWords = new Set([
+        'what', 'who', 'are', 'you', 'the', 'and', 'for', 'how', 'can', 'does',
+        'with', 'from', 'that', 'this', 'have', 'has', 'about', 'tell', 'give',
+        'please', 'explain', 'where', 'when', 'why', 'which', 'your', 'our', 'will'
+      ]);
       const q = query.toLowerCase();
-      const keywords = q.split(/\W+/).filter(w => w.length > 2);
+      const keywords = q
+        .split(/\W+/)
+        .filter(w => w.length > 2 && !stopWords.has(w));
+
+      if (!keywords.length) {
+        return "I don't have that information in the current Knowledge Brain yet. Please ask about a specific onboarding topic (e.g., CLAT, LSQ hygiene, DILO/WILO/MILO, or Day 1–7 schedule).";
+      }
+
       let best = null;
       let bestScore = 0;
       for (const entry of state.knowledgeBase) {
         const hay = `${entry.title} ${entry.stage} ${entry.role} ${entry.content}`.toLowerCase();
-        const score = keywords.reduce((sum, kw) => sum + (hay.includes(kw) ? 1 : 0), 0);
+        const titleLower = entry.title.toLowerCase();
+        let score = 0;
+        for (const kw of keywords) {
+          const wordRegex = new RegExp(`\\b${kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i');
+          if (wordRegex.test(titleLower)) {
+            score += 3;
+          } else if (wordRegex.test(hay)) {
+            score += 1;
+          }
+        }
         if (score > bestScore) {
           bestScore = score;
           best = entry;
